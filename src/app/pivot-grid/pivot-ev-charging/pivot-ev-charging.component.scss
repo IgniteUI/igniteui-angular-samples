@@ -13,6 +13,7 @@
 
 app-pivot-ev-charging {
     display: block; height: 100%; overflow: auto; box-sizing: border-box; padding: 24px 24px 32px;
+    color: var(--ig-gray-900);
     /* the theme's font, read here so the flag font can be put in front of it on the grid */
     --ev-theme-font: var(--ig-font-family, sans-serif);
     .page-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; margin-bottom: 16px; }
@@ -31,7 +32,7 @@ app-pivot-ev-charging {
     .pivot-layout { position: relative; }
     /* Legend panel: floats over the top-right of the grid, Indigo surface + elevation */
     .legend-panel { position: absolute; top: 52px; /* below the 44px igx-grid-toolbar */ right: 8px; z-index: 5; width: 340px; max-width: calc(100% - 16px); box-sizing: border-box;
-      padding: 12px 16px 16px; background: var(--ig-surface-500, #fff); border-radius: 4px; box-shadow: var(--ig-elevation-5); transform-origin: center; }
+      padding: 12px 16px 16px; background: var(--ig-surface-500); border-radius: 4px; box-shadow: var(--ig-elevation-5); transform-origin: center; }
     .legend-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
     .legend-head h2 { margin: 0; font-size: var(--ig-subtitle-1-font-size); font-weight: var(--ig-subtitle-1-font-weight); line-height: var(--ig-subtitle-1-line-height); color: var(--ig-gray-900); }
     .legend-head button { margin-right: -8px; }
@@ -102,7 +103,7 @@ app-pivot-ev-charging {
     }
     igx-chip[data-tier='tier-50'] { --tier: var(--ig-info-100); }
     igx-chip[data-tier='tier-150'] { --tier: var(--ig-info-300); }
-    igx-chip[data-tier='tier-350'] { --tier: var(--ig-info-600); --tier-text: #fff; }
+    igx-chip[data-tier='tier-350'] { --tier: var(--ig-info-600); --tier-text: var(--ig-info-600-contrast); }
     igx-chip[data-tier] igx-icon { font-size: 16px; width: 16px; height: 16px; }
     .qf-count { margin-left: 6px; font-weight: 400; opacity: .8; }
 
@@ -201,11 +202,11 @@ app-pivot-ev-charging {
     .heat-2 { --heat: var(--ig-warn-100); }
     .heat-3 { --heat: var(--ig-warn-200); }
     .heat-4 { --heat: var(--ig-error-100); --heat-text: var(--ig-error-900); }
-    .heat-5 { --heat: var(--ig-error-600, var(--ig-error-500)); --heat-text: #fff; }
+    .heat-5 { --heat: var(--ig-error-600); --heat-text: var(--ig-error-600-contrast); }
     igx-pivot-grid .igx-grid__td.heat { background: var(--heat); color: var(--heat-text, inherit); font-variant-numeric: tabular-nums;
-      box-shadow: inset 0 0 0 1px var(--ig-surface-500, #fff); }
+      box-shadow: inset 0 0 0 1px var(--ig-surface-500); }
     igx-pivot-grid .igx-grid__td.heat-4, igx-pivot-grid .igx-grid__td.heat-5 { font-weight: 600; }
-    .heat-scale .hs { background: var(--heat); color: var(--heat-text, inherit); }
+    .heat-scale .hs { background: var(--heat); color: var(--heat-text, var(--ig-gray-900)); }
 
     /* ---------- Structure: total / region rows and summary columns ---------- */
     igx-pivot-grid .igx-grid__td.row-total { font-weight: 600; background-color: var(--ig-gray-200); }
