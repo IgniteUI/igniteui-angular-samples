@@ -88,6 +88,30 @@ export class PivotGridConfigGenerator implements IConfigGenerator {
             component: 'PivotStylingComponent'
         }));
 
+        const evChargingFiles = [
+            '/src/app/data/ev-charging-data.ts',
+            '/src/app/pivot-grid/pivot-ev-charging/calendar.ts',
+            '/src/app/pivot-grid/pivot-ev-charging/pivot-config.ts',
+            '/src/app/pivot-grid/pivot-ev-charging/kpis.ts'
+        ];
+
+        configs.push(new Config({
+            additionalFiles: evChargingFiles,
+            appConfig: BaseAppConfig,
+            component: 'PivotEvChargingComponent'
+        }));
+
+        configs.push(new Config({
+            additionalFiles: [
+                ...evChargingFiles,
+                '/src/app/pivot-grid/pivot-ev-charging/pivot-ev-charging.component.ts',
+                '/src/app/pivot-grid/pivot-ev-charging/pivot-ev-charging.component.html',
+                '/src/app/pivot-grid/pivot-ev-charging/pivot-ev-charging.component.scss'
+            ],
+            appConfig: BaseAppConfig,
+            component: 'PivotEvChargingDocsComponent'
+        }));
+
         return configs;
     }
 }

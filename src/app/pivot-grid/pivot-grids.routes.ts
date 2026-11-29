@@ -11,6 +11,8 @@ import { PivotGridAboutComponent } from './pivot-state-persistence/about.compone
 import { PivotGridStatePersistenceSampleComponent } from './pivot-state-persistence/pivot-grid-state-persistence-sample.component';
 import { PivotGridLayoutComponent } from './pivot-layout/pivot-layout.component'
 import { PivotStylingComponent } from './pivot-styling/pivot-styling.component';
+import { PivotEvChargingComponent } from './pivot-ev-charging/pivot-ev-charging.component';
+import { PivotEvChargingDocsComponent } from './pivot-ev-charging/pivot-ev-charging-docs.component';
 // tslint:enable:max-line-length
 
 export const PivotGridsRoutes: Routes = [
@@ -63,5 +65,15 @@ export const PivotGridsRoutes: Routes = [
         component: PivotStylingComponent,
         data: pivotGridsRoutesData['pivot-grid-styling'],
         path: 'pivot-grid-styling'
+    },
+    {
+        component: PivotEvChargingComponent,
+        data: pivotGridsRoutesData['pivot-grid-ev-charging'],
+        path: 'pivot-grid-ev-charging'
+    },
+    {
+        component: PivotEvChargingDocsComponent,
+        data: pivotGridsRoutesData['pivot-grid-ev-charging-docs'],
+        path: 'pivot-grid-ev-charging-docs'
     }
 ];
