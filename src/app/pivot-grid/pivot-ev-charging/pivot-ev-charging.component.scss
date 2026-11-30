@@ -9,223 +9,597 @@
     font-display: swap;
 }
 
-@keyframes ev-live-pulse { 50% { opacity: .35; } }
+@keyframes ev-live-pulse {
+    50% { opacity: .35; }
+}
 
 app-pivot-ev-charging {
-    display: block; height: 100%; overflow: auto; box-sizing: border-box; padding: 24px 24px 32px;
-    color: var(--ig-gray-900);
-    /* the theme's font, read here so the flag font can be put in front of it on the grid */
+    /* The theme's font, read here so the flag font can be put in front of it on the grid. */
     --ev-theme-font: var(--ig-font-family, sans-serif);
-    .page-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; margin-bottom: 16px; }
-    .eyebrow { margin: 0 0 4px; font-size: var(--ig-overline-font-size); font-weight: var(--ig-overline-font-weight); line-height: var(--ig-overline-line-height); text-transform: uppercase; color: var(--ig-primary-500); }
-    .page-header h1 { margin: 0; font-size: var(--ig-h3-font-size); font-weight: var(--ig-h3-font-weight); line-height: var(--ig-h3-line-height); color: var(--ig-gray-900); }
-    .lead { margin: 4px 0 0; font-size: 13px; color: var(--ig-gray-700); }
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-    /* Items size to their label instead of sharing the width equally, so no label is cut. */
-    .actions igx-buttongroup.views button { flex: 0 0 auto; white-space: nowrap; }
-    .actions button igx-icon { margin-right: 6px; }
-    .pivot-layout { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0; border: 1px solid var(--ig-gray-300); border-radius: 4px; overflow: hidden; }
-    .pivot-layout .pivot { flex: 1 1 auto; min-width: 0; }
-    .pivot-layout igx-pivot-data-selector { width: 260px; border-left: 1px solid var(--ig-gray-300);
-      /* as tall as the grid, but never shorter than 480 px: with few rows (e.g. one power tier) the panel stays usable */
-      height: 0; min-height: max(100%, 480px); overflow: auto; }
-    .pivot-layout { position: relative; }
-    /* Legend panel: floats over the top-right of the grid, Indigo surface + elevation */
-    .legend-panel { position: absolute; top: 52px; /* below the 44px igx-grid-toolbar */ right: 8px; z-index: 5; width: 340px; max-width: calc(100% - 16px); box-sizing: border-box;
-      padding: 12px 16px 16px; background: var(--ig-surface-500); border-radius: 4px; box-shadow: var(--ig-elevation-5); transform-origin: center; }
-    .legend-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-    .legend-head h2 { margin: 0; font-size: var(--ig-subtitle-1-font-size); font-weight: var(--ig-subtitle-1-font-weight); line-height: var(--ig-subtitle-1-line-height); color: var(--ig-gray-900); }
-    .legend-head button { margin-right: -8px; }
-    .legend { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; font-size: var(--ig-body-2-font-size); line-height: var(--ig-body-2-line-height); color: var(--ig-gray-700); }
-    .legend-toggle { margin-left: auto; }
-    .legend-toggle igx-icon { margin-right: 6px; font-size: 18px; width: 18px; height: 18px; }
-    /* flat: it opens an information panel, unlike FIELDS, which toggles a layout column */
-    .legend-toggle { margin-right: 8px; --foreground: var(--ig-primary-500); --hover-foreground: var(--ig-primary-600); --focus-foreground: var(--ig-primary-600); color: var(--ig-primary-500); }
-    .lg { display: inline-flex; align-items: center; gap: 8px; }
-    .lg > .sw { flex: none; }
-    .lg .sw.bar, .lg .sw.total, .lg .sw.selected { width: 40px; }
-    .lg .sw.trend { min-width: 40px; display: inline-flex; justify-content: center; }
-    .lg .sw.target { margin: 0 19px; }
-    .legend-panel .heat-scale { flex-wrap: wrap; gap: 6px 0; }
-    .legend-panel .heat-scale > span:first-child { flex-basis: 100%; }
-    .legend-panel .heat-scale .hs { min-width: 0; flex: 1 1 0; }
-    .legend-panel .heat-scale { width: 100%; }
-    .sw.bar { width: 40px; height: 3px; background: linear-gradient(var(--ig-primary-500), var(--ig-primary-500)) left / 50% 100% no-repeat, var(--ig-gray-300); }
-    .sw.bar.hot { background: linear-gradient(var(--ig-warn-900), var(--ig-warn-900)) left / 90% 100% no-repeat, var(--ig-gray-300); }
-    .sw.bar.low { background: linear-gradient(var(--ig-gray-600), var(--ig-gray-600)) left / 20% 100% no-repeat, var(--ig-gray-300); }
+    --ev-fields-width: 260px;
+    --ev-swatch-width: 40px;
 
-    /* KPI cards (design A): uppercase label, value, change chip + comparison, left accent for warn/error */
-    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
-    /* igx-card (outlined, the Indigo default): our content goes in igx-card-content */
-    .kpi { position: relative; overflow: hidden; }
-    .kpi { display: flex; flex-direction: column; }
-    .kpi igx-card-content { display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto; padding: 16px 16px 16px 20px; }
-    /* the action sits in igx-card-actions, right-aligned */
-    .kpi-actions { justify-content: flex-end; padding-top: 0; }
+    display: block;
+    box-sizing: border-box;
+    height: 100%;
+    overflow: auto;
+    padding: 24px 24px 32px;
+    color: var(--ig-gray-900);
+
+    /* Docs page variant: the grid in a 1100 px documentation column. */
+    &.docs {
+        max-width: 1100px;
+    }
+
+    /* ---------- Page header ---------- */
+    .page-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px 32px;
+        margin-bottom: 16px;
+    }
+
+    .eyebrow {
+        margin: 0 0 4px;
+        font-size: var(--ig-overline-font-size);
+        font-weight: var(--ig-overline-font-weight);
+        line-height: var(--ig-overline-line-height);
+        text-transform: uppercase;
+        color: var(--ig-primary-500);
+    }
+
+    .page-header h1 {
+        margin: 0;
+        font-size: var(--ig-h3-font-size);
+        font-weight: var(--ig-h3-font-weight);
+        line-height: var(--ig-h3-line-height);
+    }
+
+    .lead {
+        margin: 4px 0 0;
+        font-size: 13px;
+        color: var(--ig-gray-700);
+    }
+
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+    }
+
+    /* Items size to their label instead of sharing the width equally, so no label is cut. */
+    .actions igx-buttongroup.views button {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    :is(.actions button, .reset-toggle, .legend-toggle, .fields-toggle) igx-icon {
+        margin-right: 6px;
+    }
+
+    /* ---------- KPI cards ---------- */
+    .kpis {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 16px;
+
+        @media (max-width: 860px) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .kpi {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
     .kpi[data-status='warning'] { --accent: var(--ig-warn-500); }
     .kpi[data-status='error'] { --accent: var(--ig-error-500); }
-    .kpi[data-status='warning']::before, .kpi[data-status='error']::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--accent); z-index: 1; }
-    .kpi p { margin: 0; }
-    .kpi-label { font-size: var(--ig-overline-font-size); font-weight: var(--ig-overline-font-weight); line-height: var(--ig-overline-line-height); text-transform: uppercase; color: var(--ig-gray-600); }
-    .kpi-value { font-size: var(--ig-h2-font-size); font-weight: var(--ig-h2-font-weight); line-height: var(--ig-h2-line-height); color: var(--ig-gray-900); font-variant-numeric: tabular-nums; }
-    .kpi[data-status='error'] .kpi-value { color: var(--ig-error-500); }
-    .kpi-change-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 12px; color: var(--ig-gray-600); }
-    .kpi-change { padding: 2px 6px; border-radius: 10px; font-weight: var(--ig-subtitle-2-font-weight); white-space: nowrap; }
-    .kpi-change.good { color: var(--ig-success-800); background: var(--ig-success-50); }
-    .kpi-change.bad { color: var(--ig-error-500); background: var(--ig-error-50); }
-    /* action right-aligned, never wider than the card */
-    .kpi-action { --foreground: var(--ig-primary-500); --hover-foreground: var(--ig-primary-600); color: var(--ig-primary-500); min-width: 0; height: auto; min-height: 32px; white-space: normal; text-align: right; }
-    .kpi-action igx-icon { margin-left: 4px; font-size: 16px; width: 16px; height: 16px; flex: none; }
-    @media (max-width: 860px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-    /* legend extras */
-    .sw.total { width: 28px; height: 14px; border-radius: 2px; background: var(--ig-gray-200); border: 1px solid var(--ig-gray-300); }
-    .heat-scale .hs { display: inline-block; min-width: 40px; padding: 2px 6px; text-align: center; font-weight: 600; }
-    .heat-scale .hs:first-of-type { border-radius: 3px 0 0 3px; }
-
-    /* Quick filters: power tier chips (igx-chip themed through its public --ig-chip-* variables) */
-    .quick-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
-    .qf-label { font-size: var(--ig-subtitle-2-font-size); font-weight: var(--ig-subtitle-2-font-weight); color: var(--ig-gray-700); margin-right: 4px; }
-    igx-chip[data-tier] { --tier: var(--ig-info-300); --tier-text: var(--ig-gray-900); cursor: pointer;
-      --ig-chip-background: var(--ig-gray-100);
-      --ig-chip-hover-background: var(--ig-gray-200);
-      --ig-chip-selected-border-color: var(--tier);
-      --ig-chip-hover-selected-border-color: var(--tier);
-      --ig-chip-focus-selected-border-color: var(--tier);
-      --ig-chip-text-color: var(--ig-gray-900);
-      --ig-chip-hover-text-color: var(--ig-gray-900);
-      --ig-chip-selected-background: var(--tier);
-      --ig-chip-selected-text-color: var(--tier-text);
-      --ig-chip-hover-selected-background: var(--tier);
-      --ig-chip-hover-selected-text-color: var(--tier-text);
-      --ig-chip-focus-selected-background: var(--tier);
-      --ig-chip-focus-selected-text-color: var(--tier-text);
+    .kpi:is([data-status='warning'], [data-status='error'])::before {
+        content: '';
+        position: absolute;
+        inset: 0 auto 0 0;
+        z-index: 1;
+        width: 4px;
+        background: var(--accent);
     }
-    igx-chip[data-tier='tier-50'] { --tier: var(--ig-info-100); }
-    igx-chip[data-tier='tier-150'] { --tier: var(--ig-info-300); }
+
+    .kpi igx-card-content {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        gap: 6px;
+        padding: 16px 16px 16px 20px;
+    }
+
+    .kpi p {
+        margin: 0;
+    }
+
+    .kpi-label {
+        font-size: var(--ig-overline-font-size);
+        font-weight: var(--ig-overline-font-weight);
+        line-height: var(--ig-overline-line-height);
+        text-transform: uppercase;
+        color: var(--ig-gray-600);
+    }
+
+    /* Pulsing live dot before the label; the value ticks every 2 s. */
+    .kpi-label .live-dot {
+        display: inline-block;
+        vertical-align: 1px;
+        margin-right: 6px;
+        animation: ev-live-pulse 2s ease-in-out infinite;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
+    }
+
+    .kpi-value {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        column-gap: 4px;
+        font-size: var(--ig-h2-font-size);
+        font-weight: var(--ig-h2-font-weight);
+        line-height: var(--ig-h2-line-height);
+        font-variant-numeric: tabular-nums;
+        color: var(--ig-gray-900);
+    }
+
+    .kpi[data-status='error'] .kpi-value {
+        color: var(--ig-error-500);
+    }
+
+    .kpi-num {
+        white-space: nowrap;
+    }
+
+    .kpi-unit {
+        white-space: nowrap;
+        font-size: var(--ig-body-1-font-size);
+        color: var(--ig-gray-600);
+    }
+
+    .kpi-change-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 8px;
+        font-size: var(--ig-caption-font-size);
+        color: var(--ig-gray-600);
+    }
+
+    .kpi-change {
+        padding: 2px 6px;
+        border-radius: 10px;
+        font-weight: var(--ig-subtitle-2-font-weight);
+        white-space: nowrap;
+    }
+
+    .kpi-change.good {
+        color: var(--ig-success-800);
+        background: var(--ig-success-50);
+    }
+
+    .kpi-change.bad {
+        color: var(--ig-error-500);
+        background: var(--ig-error-50);
+    }
+
+    .kpi-actions {
+        justify-content: flex-end;
+        padding-top: 0;
+    }
+
+    /* Flat primary buttons. The theme and the grid toolbar make flat buttons secondary and derive the state
+       tints on an ancestor, so the tints are set here too. Opacities match the theme's flat button. */
+    :is(.kpi-action, .reset-toggle, .legend-toggle) {
+        --ig-flat-button-foreground: var(--ig-primary-500);
+        --ig-flat-button-hover-foreground: var(--ig-primary-600);
+        --ig-flat-button-focus-foreground: var(--ig-primary-600);
+        --ig-flat-button-focus-hover-foreground: var(--ig-primary-600);
+        --ig-flat-button-focus-visible-foreground: var(--ig-primary-600);
+        --ig-flat-button-active-foreground: var(--ig-primary-600);
+        --ig-flat-button-hover-background: hsl(from var(--ig-primary-500) h s l / 0.08);
+        --ig-flat-button-focus-background: hsl(from var(--ig-primary-500) h s l / 0.32);
+        --ig-flat-button-focus-visible-background: hsl(from var(--ig-primary-500) h s l / 0.16);
+        --ig-flat-button-focus-hover-background: hsl(from var(--ig-primary-500) h s l / 0.24);
+        --ig-flat-button-active-background: hsl(from var(--ig-primary-500) h s l / 0.16);
+    }
+
+    /* Right-aligned and never wider than the card, so a long label wraps. */
+    .kpi-action {
+        min-width: 0;
+        height: auto;
+        min-height: 32px;
+        white-space: normal;
+        text-align: right;
+    }
+
+    .kpi-action igx-icon {
+        --ig-icon-size: 16px;
+
+        flex: none;
+        margin-left: 4px;
+    }
+
+    .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    /* ---------- Quick filters: power tier chips, themed through the public --ig-chip-* variables ---------- */
+    .quick-filters {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    .qf-label {
+        margin-right: 4px;
+        font-size: var(--ig-subtitle-2-font-size);
+        font-weight: var(--ig-subtitle-2-font-weight);
+        color: var(--ig-gray-700);
+    }
+
+    igx-chip[data-tier] {
+        --ig-chip-background: var(--ig-gray-100);
+        --ig-chip-hover-background: var(--ig-gray-200);
+        --ig-chip-text-color: var(--ig-gray-900);
+        --ig-chip-hover-text-color: var(--ig-gray-900);
+        --ig-chip-selected-background: var(--tier);
+        --ig-chip-selected-text-color: var(--tier-text);
+        --ig-chip-selected-border-color: var(--tier);
+        --ig-chip-hover-selected-background: var(--tier);
+        --ig-chip-hover-selected-text-color: var(--tier-text);
+        --ig-chip-hover-selected-border-color: var(--tier);
+        --ig-chip-focus-selected-background: var(--tier);
+        --ig-chip-focus-selected-text-color: var(--tier-text);
+        --ig-chip-focus-selected-border-color: var(--tier);
+
+        cursor: pointer;
+
+        igx-icon {
+            --ig-icon-size: 16px;
+        }
+    }
+
+    /* Each tier's text is its shade's contrast colour, so a selected chip stays readable in dark themes. */
+    igx-chip[data-tier='tier-50'] { --tier: var(--ig-info-100); --tier-text: var(--ig-info-100-contrast); }
+    igx-chip[data-tier='tier-150'] { --tier: var(--ig-info-300); --tier-text: var(--ig-info-300-contrast); }
     igx-chip[data-tier='tier-350'] { --tier: var(--ig-info-600); --tier-text: var(--ig-info-600-contrast); }
-    igx-chip[data-tier] igx-icon { font-size: 16px; width: 16px; height: 16px; }
-    .qf-count { margin-left: 6px; font-weight: 400; opacity: .8; }
 
-    .fields-toggle { margin-left: 0; }
-    .fields-toggle igx-icon { margin-right: 6px; font-size: 18px; width: 18px; height: 18px; }
-    .fields-toggle.on { background: var(--ig-primary-50); }
-
-    .units { margin: 0 0 8px; font-size: 12px; color: var(--ig-gray-700); }
-
-    .sw.trend { font-size: var(--ig-caption-font-size); display: inline-flex; gap: 1px; }
-    .sw.trend .up { color: var(--ig-success-800); } .sw.trend .down { color: var(--ig-error-500); }
-    .sw.selected { width: 28px; height: 14px; border-radius: 2px; background: var(--ig-primary-50); border: 1px solid var(--ig-gray-300); }
-    .sw.target { width: 2px; height: 10px; border-radius: 1px; background: var(--ig-gray-700); }
-    /* one swatch column so the labels line up */
-    .legend-panel .lg:not(.heat-scale):not(.units) { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 8px; width: 100%; }
-    .legend-panel .lg > .sw { justify-self: start; }
-    .legend-panel .lg.units { color: var(--ig-gray-600); }
-    .pivot-layout.fields-open .legend-panel { right: 268px; }
-    /* Live KPI: pulsing green dot (igx-badge dot) before the label; the value ticks every 2 s */
-    .kpi-label .live-dot { display: inline-block; vertical-align: 1px; margin-right: 6px; animation: ev-live-pulse 2s ease-in-out infinite; }
-    @media (prefers-reduced-motion: reduce) { .kpi-label .live-dot { animation: none; } }
-    .kpi-num { white-space: nowrap; }
-    .kpi-unit { white-space: nowrap; font-size: var(--ig-body-1-font-size); color: var(--ig-gray-600); }
-    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .kpi-value { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 4px; }
-    /* Docs page variant: the grid in a 1100 px documentation column, with only the legend button above it */
-    &.docs { max-width: 1100px; box-sizing: border-box; }
-
-    /* Reset: flat like Legend; sits first, so Legend and Fields keep their places */
-    .reset-toggle { margin-left: auto; margin-right: 4px; --foreground: var(--ig-primary-500); --hover-foreground: var(--ig-primary-600); --focus-foreground: var(--ig-primary-600); color: var(--ig-primary-500); }
-    .reset-toggle igx-icon { margin-right: 6px; font-size: 18px; width: 18px; height: 18px; }
-    .reset-toggle ~ .legend-toggle { margin-left: 0; }
-
-    /* Small size: 32px rows as in the design (default is large, 50px). Public sizing variable. */
-    /* small size for the grid and its data selector, so the FIELDS panel matches the grid density */
-    igx-pivot-grid, igx-pivot-data-selector { --ig-size: var(--ig-size-small); }
-    /* the field list inherits the page font size (16 px); give the panel the grid's body-2 size instead */
-    igx-pivot-data-selector { font-size: var(--ig-body-2-font-size); line-height: var(--ig-body-2-line-height); }
-    /* flags first, then the theme's own font (read on the host, so the switcher's theme font is kept) */
-    igx-pivot-grid, igx-pivot-data-selector { --ig-font-family: "Twemoji Country Flags", var(--ev-theme-font); font-family: var(--ig-font-family); }
-
-    /* ---------------------------------------------------------------------------
-       Supported: IPivotValue.styles adds CSS classes to value cells.
-       --------------------------------------------------------------------------- */
-
-    /* Data bar: thin bar under the number; width from a bar-NN class. */
-    igx-pivot-grid .igx-grid__td.data-bar {
-      --bar: var(--ig-primary-500);
-      --p: 0;
-      background-image:
-        linear-gradient(var(--bar), var(--bar)),
-        linear-gradient(var(--ig-gray-300), var(--ig-gray-300));
-      background-repeat: no-repeat;
-      background-position: left 8px bottom 5px, left 8px bottom 5px;
-      background-size: calc((100% - 16px) * var(--p)) 3px, calc(100% - 16px) 3px;
+    /* ---------- Grid, toolbar and FIELDS panel ---------- */
+    .pivot-layout {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        border: 1px solid var(--ig-gray-300);
+        border-radius: 4px;
+        overflow: hidden;
     }
-    @for $s from 1 through 20 {
-      igx-pivot-grid .igx-grid__td.bar-#{$s * 5} { --p: #{$s * 0.05}; }
-    }
-    /* Contrast: warn-900 is 5.2:1 on white as text and 3.25:1 against the gray-300 track as a bar. */
-    igx-pivot-grid .igx-grid__td.bar-hot { --bar: var(--ig-warn-900); color: var(--ig-warn-900); }
-    igx-pivot-grid .igx-grid__td.bar-low { --bar: var(--ig-gray-600); color: var(--ig-gray-600); }
 
-    /* Status: pill on the cell text, same palette shades as the uptime heatmap, plus a Material icon so the
-       state does not rely on colour alone. warn-200 + gray-900 (8.3:1), error-100 + error-900 (4.9:1).
-       Uptime cells under 98% never get a trend arrow, so ::before is free for the icon. */
-    igx-pivot-grid .igx-grid__td.status-warn > *,
-    igx-pivot-grid .igx-grid__td.status-error > *,
-    .sw.warn, .sw.err {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      padding: 0 8px 0 4px;
-      border-radius: 999px;
-      line-height: 18px;
-      font-size: var(--ig-overline-font-size);
-      font-weight: var(--ig-overline-font-weight);
+    .pivot {
+        min-width: 0;
     }
-    igx-pivot-grid .igx-grid__td.status-warn > *::before,
-    igx-pivot-grid .igx-grid__td.status-error > *::before,
-    .sw.warn::before, .sw.err::before {
-      font-family: 'Material Icons';
-      font-size: 14px;
-      line-height: 1;
-      font-weight: normal;
-      font-feature-settings: 'liga';
-    }
-    igx-pivot-grid .igx-grid__td.status-warn > *, .sw.warn { background: var(--ig-warn-200); color: var(--ig-gray-900); }
-    igx-pivot-grid .igx-grid__td.status-error > *, .sw.err { background: var(--ig-error-100); color: var(--ig-error-900); }
-    igx-pivot-grid .igx-grid__td.status-warn > *::before, .sw.warn::before { content: 'flag'; }
-    igx-pivot-grid .igx-grid__td.status-error > *::before, .sw.err::before { content: 'error'; }
 
-    /* ---------- Heatmap for Uptime (vendor view), supported: IPivotValue.styles ---------- */
+    /* Small size, so the grid has 32 px rows and the FIELDS panel matches its density. */
+    igx-pivot-grid,
+    igx-pivot-data-selector {
+        --ig-size: var(--ig-size-small);
+        /* Flags first, then the theme's own font. */
+        --ig-font-family: "Twemoji Country Flags", var(--ev-theme-font);
+
+        font-family: var(--ig-font-family);
+    }
+
+    igx-pivot-grid {
+        --ig-grid-header-background: var(--ig-gray-100);
+    }
+
+    /* As tall as the grid, but never shorter than 480 px, so the panel stays usable with few rows. */
+    igx-pivot-data-selector {
+        width: var(--ev-fields-width);
+        height: 0;
+        min-height: max(100%, 480px);
+        overflow: auto;
+        border-left: 1px solid var(--ig-gray-300);
+        font-size: var(--ig-body-2-font-size);
+        line-height: var(--ig-body-2-line-height);
+    }
+
+    /* Reset sits first and pushes Reset, Legend and Fields to the right. */
+    .reset-toggle {
+        margin-left: auto;
+        margin-right: 4px;
+    }
+
+    /* Overrides the toolbar's 8 px gap between buttons. */
+    .legend-toggle {
+        margin-left: 0;
+        margin-right: 8px;
+    }
+
+    .fields-toggle {
+        margin-left: 0;
+    }
+
+    .fields-toggle.on {
+        --ig-outlined-button-background: var(--ig-primary-50);
+        --ig-outlined-button-hover-background: var(--ig-primary-50);
+    }
+
+    /* ---------- Legend panel: floats over the top-right of the grid ---------- */
+    .legend-panel {
+        position: absolute;
+        top: 52px; /* below the 44 px igx-grid-toolbar */
+        right: 8px;
+        z-index: 5;
+        box-sizing: border-box;
+        width: 340px;
+        max-width: calc(100% - 16px);
+        padding: 12px 16px 16px;
+        background: var(--ig-surface-500);
+        border-radius: 4px;
+        box-shadow: var(--ig-elevation-5);
+        transform-origin: center;
+    }
+
+    .fields-open .legend-panel {
+        right: calc(var(--ev-fields-width) + 8px);
+    }
+
+    .legend-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+    }
+
+    .legend-head h2 {
+        margin: 0;
+        font-size: var(--ig-subtitle-1-font-size);
+        font-weight: var(--ig-subtitle-1-font-weight);
+        line-height: var(--ig-subtitle-1-line-height);
+    }
+
+    .legend-head button {
+        margin-right: -8px;
+    }
+
+    .legend {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: var(--ig-body-2-font-size);
+        line-height: var(--ig-body-2-line-height);
+        color: var(--ig-gray-700);
+    }
+
+    .lg {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    /* One swatch column, so the labels line up. */
+    .lg:not(.heat-scale, .units) {
+        display: grid;
+        grid-template-columns: 64px 1fr;
+        width: 100%;
+    }
+
+    .lg > .sw {
+        flex: none;
+        justify-self: start;
+    }
+
+    .units {
+        margin: 0 0 8px;
+        font-size: var(--ig-caption-font-size);
+        color: var(--ig-gray-600);
+    }
+
+    .sw.bar {
+        width: var(--ev-swatch-width);
+        height: 3px;
+        background: linear-gradient(var(--ig-primary-500), var(--ig-primary-500)) left / 50% 100% no-repeat, var(--ig-gray-300);
+    }
+
+    .sw.bar.hot {
+        background: linear-gradient(var(--ig-warn-900), var(--ig-warn-900)) left / 90% 100% no-repeat, var(--ig-gray-300);
+    }
+
+    .sw.bar.low {
+        background: linear-gradient(var(--ig-gray-600), var(--ig-gray-600)) left / 20% 100% no-repeat, var(--ig-gray-300);
+    }
+
+    .sw.trend {
+        display: inline-flex;
+        justify-content: center;
+        gap: 1px;
+        min-width: var(--ev-swatch-width);
+        font-size: var(--ig-caption-font-size);
+    }
+
+    .sw.trend .up { color: var(--ig-success-800); }
+    .sw.trend .down { color: var(--ig-error-500); }
+
+    .sw.selected {
+        width: var(--ev-swatch-width);
+        height: 14px;
+        border-radius: 2px;
+        background: var(--ig-primary-50);
+        border: 1px solid var(--ig-gray-300);
+    }
+
+    /* Centred in the swatch width, like the threshold line in the cells. */
+    .sw.target {
+        width: 2px;
+        height: 10px;
+        margin-inline: calc((var(--ev-swatch-width) - 2px) / 2);
+        border-radius: 1px;
+        background: var(--ig-gray-700);
+    }
+
+    .heat-scale {
+        flex-wrap: wrap;
+        gap: 6px 0;
+        width: 100%;
+    }
+
+    .heat-scale > span:first-child {
+        flex-basis: 100%;
+    }
+
+    .heat-scale .hs {
+        display: inline-block;
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 2px 6px;
+        text-align: center;
+        font-weight: 600;
+        background: var(--heat);
+        color: var(--heat-text, var(--ig-gray-900));
+    }
+
+    /* ---------- Cell styles: IPivotValue.styles adds these classes to value cells ---------- */
     .heat-0 { --heat: var(--ig-success-50); }
     .heat-1 { --heat: var(--ig-warn-50); }
     .heat-2 { --heat: var(--ig-warn-100); }
     .heat-3 { --heat: var(--ig-warn-200); }
     .heat-4 { --heat: var(--ig-error-100); --heat-text: var(--ig-error-900); }
     .heat-5 { --heat: var(--ig-error-600); --heat-text: var(--ig-error-600-contrast); }
-    igx-pivot-grid .igx-grid__td.heat { background: var(--heat); color: var(--heat-text, inherit); font-variant-numeric: tabular-nums;
-      box-shadow: inset 0 0 0 1px var(--ig-surface-500); }
-    igx-pivot-grid .igx-grid__td.heat-4, igx-pivot-grid .igx-grid__td.heat-5 { font-weight: 600; }
-    .heat-scale .hs { background: var(--heat); color: var(--heat-text, var(--ig-gray-900)); }
 
-    /* ---------- Structure: total / region rows and summary columns ---------- */
-    igx-pivot-grid .igx-grid__td.row-total { font-weight: 600; background-color: var(--ig-gray-200); }
-    igx-pivot-grid .igx-grid__td.row-region { font-weight: 600; }
-    igx-pivot-grid .igx-grid__td.col-summary { background-color: var(--ig-gray-200); font-weight: 600; }
-    igx-pivot-grid .igx-grid__td.col-summary.row-total { background-color: var(--ig-gray-200); }
-    igx-pivot-grid .igx-grid__td { font-variant-numeric: tabular-nums; }
+    igx-pivot-grid {
+        igx-grid-cell {
+            font-variant-numeric: tabular-nums;
+        }
 
-    /* ---------- Capacity threshold line at 25% on the 0-35% data bar ---------- */
-    igx-pivot-grid .igx-grid__td.data-bar { position: relative; }
-    igx-pivot-grid .igx-grid__td.data-bar::after {
-      content: ''; position: absolute; inset: auto auto 2px calc(8px + (100% - 16px) * 25 / 35 - 1px);
-      width: 2px; height: 9px; border-radius: 1px; background: var(--ig-gray-700);
+        /* Data bar: thin bar under the number; width from a bar-NN class. */
+        .data-bar {
+            --bar: var(--ig-primary-500);
+            --p: 0;
+
+            position: relative;
+            background-image:
+                linear-gradient(var(--bar), var(--bar)),
+                linear-gradient(var(--ig-gray-300), var(--ig-gray-300));
+            background-repeat: no-repeat;
+            background-position: left 8px bottom 5px, left 8px bottom 5px;
+            background-size: calc((100% - 16px) * var(--p)) 3px, calc(100% - 16px) 3px;
+        }
+
+        @for $s from 1 through 20 {
+            .bar-#{$s * 5} { --p: #{$s * 0.05}; }
+        }
+
+        /* Capacity threshold line at 25% on the 0 to 35% bar scale. */
+        .data-bar::after {
+            content: '';
+            position: absolute;
+            inset: auto auto 2px calc(8px + (100% - 16px) * 25 / 35 - 1px);
+            width: 2px;
+            height: 9px;
+            border-radius: 1px;
+            background: var(--ig-gray-700);
+        }
+
+        /* warn-900 is 5.2:1 on white as text and 3.25:1 against the gray-300 track as a bar. */
+        .bar-hot { --bar: var(--ig-warn-900); color: var(--ig-warn-900); }
+        .bar-low { --bar: var(--ig-gray-600); color: var(--ig-gray-600); }
+
+        .heat {
+            background: var(--heat);
+            color: var(--heat-text, inherit);
+            box-shadow: inset 0 0 0 1px var(--ig-surface-500);
+        }
+
+        .heat-4,
+        .heat-5 {
+            font-weight: 600;
+        }
+
+        .row-total,
+        .col-summary {
+            font-weight: 600;
+            background-color: var(--ig-gray-200);
+        }
+
+        .row-region {
+            font-weight: 600;
+        }
+
+        /* Trend vs the previous period. */
+        :is(.trend-up, .trend-down) > *::before {
+            margin-right: 4px;
+            vertical-align: 1px;
+            font-size: var(--ig-caption-font-size);
+        }
+
+        .trend-up > *::before { content: '▲' / 'Up'; color: var(--ig-success-800); }
+        .trend-down > *::before { content: '▼' / 'Down'; color: var(--ig-error-500); }
     }
-    /* ---------- Trend vs previous period ---------- */
-    igx-pivot-grid .igx-grid__td.trend-up > *::before,
-    igx-pivot-grid .igx-grid__td.trend-down > *::before { font-size: var(--ig-caption-font-size); margin-right: 4px; vertical-align: 1px; }
-    igx-pivot-grid .igx-grid__td.trend-up > *::before { content: '▲'; color: var(--ig-success-800); }
-    igx-pivot-grid .igx-grid__td.trend-down > *::before { content: '▼'; color: var(--ig-error-500); }
-    /* ---------- Header background (theme variable) ---------- */
-    igx-pivot-grid { --header-background: var(--ig-gray-100); }
+
+    /* ---------- Status pills: same shades as the heatmap, plus an icon, so the state doesn't rely on colour.
+       Indigo light: warn-200 + gray-900 (8.3:1), error-100 + error-900 (4.9:1). Cells under 98% never get a trend
+       arrow, so ::before is free for the icon. ---------- */
+    igx-pivot-grid :is(.status-warn, .status-error) > *,
+    .sw:is(.warn, .err) {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        padding: 0 8px 0 4px;
+        border-radius: 999px;
+        line-height: 18px;
+        font-size: var(--ig-overline-font-size);
+        font-weight: var(--ig-overline-font-weight);
+    }
+
+    igx-pivot-grid :is(.status-warn, .status-error) > *::before,
+    .sw:is(.warn, .err)::before {
+        font-family: 'Material Icons';
+        font-size: 14px;
+        font-weight: normal;
+        line-height: 1;
+        font-feature-settings: 'liga';
+    }
+
+    igx-pivot-grid .status-warn > *,
+    .sw.warn {
+        background: var(--ig-warn-200);
+        color: var(--ig-gray-900);
+    }
+
+    igx-pivot-grid .status-error > *,
+    .sw.err {
+        background: var(--ig-error-100);
+        color: var(--ig-error-900);
+    }
+
+    igx-pivot-grid .status-warn > *::before,
+    .sw.warn::before {
+        content: 'flag' / 'At risk';
+    }
+
+    igx-pivot-grid .status-error > *::before,
+    .sw.err::before {
+        content: 'error' / 'Target missed';
+    }
 }
