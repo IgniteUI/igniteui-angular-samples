@@ -599,4 +599,35 @@ app-pivot-ev-charging {
     .sw.err::before {
         content: 'error' / 'Target missed';
     }
+
+    /* ---------- Fluent only ----------
+       The Fluent palette has no pale tints: success-50 and error-50 are its most saturated shades and warn is
+       gray, so the shades used above come out neon there. Every theme publishes its name in --ig-theme, so these
+       rules apply in Fluent alone: 99%+ gets no fill, missed targets take the darker reds, and the change badges
+       and the "target missed" pill take the base 500 shades. Text is each shade's contrast colour. */
+    @container style(--ig-theme: fluent) {
+        .heat-0 { --heat: transparent; --heat-text: initial; }
+        .heat-4 { --heat: var(--ig-error-200); --heat-text: var(--ig-error-200-contrast); }
+        .heat-5 { --heat: var(--ig-error-900); --heat-text: var(--ig-error-900-contrast); }
+
+        /* no fill, so no separator ring in the grid; the legend swatch gets an outline instead */
+        igx-pivot-grid .heat-0 { box-shadow: none; }
+        .heat-scale .hs.heat-0 { box-shadow: inset 0 0 0 1px var(--ig-gray-400); }
+
+        .kpi-change.good {
+            color: var(--ig-success-500-contrast);
+            background: var(--ig-success-500);
+        }
+
+        .kpi-change.bad {
+            color: var(--ig-error-500-contrast);
+            background: var(--ig-error-500);
+        }
+
+        igx-pivot-grid .status-error > *,
+        .sw.err {
+            background: var(--ig-error-500);
+            color: var(--ig-error-500-contrast);
+        }
+    }
 }
