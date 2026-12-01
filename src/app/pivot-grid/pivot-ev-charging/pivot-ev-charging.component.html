@@ -80,7 +80,7 @@
         <igx-icon family="material">info</igx-icon>Legend
       </button>
       <div #legendTip="tooltip" igxTooltip>What the cell colours and marks mean</div>
-      <button igxButton="outlined" type="button" class="fields-toggle" [class.on]="fieldsOpen()" [attr.aria-pressed]="fieldsOpen()"
+      <button igxButton="outlined" type="button" class="fields-toggle" [attr.aria-pressed]="fieldsOpen()"
               (click)="fieldsOpen.set(!fieldsOpen())" [igxTooltipTarget]="fieldsTip">
         <igx-icon family="material">view_column</igx-icon>Fields
       </button>

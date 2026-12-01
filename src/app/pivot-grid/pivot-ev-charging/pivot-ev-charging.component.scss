@@ -336,11 +336,6 @@ app-pivot-ev-charging {
         margin-left: 0;
     }
 
-    .fields-toggle.on {
-        --ig-outlined-button-background: var(--ig-primary-50);
-        --ig-outlined-button-hover-background: var(--ig-primary-50);
-    }
-
     /* ---------- Legend panel: floats over the top-right of the grid ---------- */
     .legend-panel {
         position: absolute;
