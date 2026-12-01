@@ -50,11 +50,12 @@ app-pivot-ev-charging {
         color: var(--ig-primary-500);
     }
 
+    /* Fixed sizes: the theme heading scales differ a lot (Material h3 is 3rem, Indigo 1.5rem). */
     .page-header h1 {
         margin: 0;
-        font-size: var(--ig-h3-font-size);
-        font-weight: var(--ig-h3-font-weight);
-        line-height: var(--ig-h3-line-height);
+        font-size: 1.5rem;
+        font-weight: 400;
+        line-height: 2rem;
     }
 
     .lead {
@@ -128,7 +129,7 @@ app-pivot-ev-charging {
         font-weight: var(--ig-overline-font-weight);
         line-height: var(--ig-overline-line-height);
         text-transform: uppercase;
-        color: var(--ig-gray-600);
+        color: var(--ig-gray-700);
     }
 
     /* Pulsing live dot before the label; the value ticks every 2 s. */
@@ -145,12 +146,11 @@ app-pivot-ev-charging {
 
     .kpi-value {
         display: flex;
-        flex-wrap: wrap;
         align-items: baseline;
         column-gap: 4px;
-        font-size: var(--ig-h2-font-size);
-        font-weight: var(--ig-h2-font-weight);
-        line-height: var(--ig-h2-line-height);
+        font-size: 1.75rem;
+        font-weight: 400;
+        line-height: 2.25rem;
         font-variant-numeric: tabular-nums;
         color: var(--ig-gray-900);
     }
@@ -166,7 +166,7 @@ app-pivot-ev-charging {
     .kpi-unit {
         white-space: nowrap;
         font-size: var(--ig-body-1-font-size);
-        color: var(--ig-gray-600);
+        color: var(--ig-gray-700);
     }
 
     .kpi-change-row {
@@ -175,7 +175,7 @@ app-pivot-ev-charging {
         align-items: center;
         gap: 4px 8px;
         font-size: var(--ig-caption-font-size);
-        color: var(--ig-gray-600);
+        color: var(--ig-gray-700);
     }
 
     .kpi-change {
@@ -185,13 +185,14 @@ app-pivot-ev-charging {
         white-space: nowrap;
     }
 
+    /* Text is the shade's contrast colour: a coloured text shade fails 4.5:1 in Material (good) and Fluent (bad). */
     .kpi-change.good {
-        color: var(--ig-success-800);
+        color: var(--ig-success-50-contrast);
         background: var(--ig-success-50);
     }
 
     .kpi-change.bad {
-        color: var(--ig-error-500);
+        color: var(--ig-error-50-contrast);
         background: var(--ig-error-50);
     }
 
@@ -413,7 +414,7 @@ app-pivot-ev-charging {
     .units {
         margin: 0 0 8px;
         font-size: var(--ig-caption-font-size);
-        color: var(--ig-gray-600);
+        color: var(--ig-gray-700);
     }
 
     .sw.bar {
@@ -480,11 +481,12 @@ app-pivot-ev-charging {
     }
 
     /* ---------- Cell styles: IPivotValue.styles adds these classes to value cells ---------- */
-    .heat-0 { --heat: var(--ig-success-50); }
-    .heat-1 { --heat: var(--ig-warn-50); }
-    .heat-2 { --heat: var(--ig-warn-100); }
-    .heat-3 { --heat: var(--ig-warn-200); }
-    .heat-4 { --heat: var(--ig-error-100); --heat-text: var(--ig-error-900); }
+    /* Heatmap text is each shade's contrast colour: gray-900 turns light in dark themes, the shades stay light. */
+    .heat-0 { --heat: var(--ig-success-50); --heat-text: var(--ig-success-50-contrast); }
+    .heat-1 { --heat: var(--ig-warn-50); --heat-text: var(--ig-warn-50-contrast); }
+    .heat-2 { --heat: var(--ig-warn-100); --heat-text: var(--ig-warn-100-contrast); }
+    .heat-3 { --heat: var(--ig-warn-200); --heat-text: var(--ig-warn-200-contrast); }
+    .heat-4 { --heat: var(--ig-error-100); --heat-text: var(--ig-error-100-contrast); }
     .heat-5 { --heat: var(--ig-error-600); --heat-text: var(--ig-error-600-contrast); }
 
     igx-pivot-grid {
@@ -521,9 +523,9 @@ app-pivot-ev-charging {
             background: var(--ig-gray-700);
         }
 
-        /* warn-900 is 5.2:1 on white as text and 3.25:1 against the gray-300 track as a bar. */
-        .bar-hot { --bar: var(--ig-warn-900); color: var(--ig-warn-900); }
-        .bar-low { --bar: var(--ig-gray-600); color: var(--ig-gray-600); }
+        /* Only the bar is orange: warn-900 as text drops to 1.4:1 in dark themes. The bar keeps 3:1 against the track. */
+        .bar-hot { --bar: var(--ig-warn-900); }
+        .bar-low { --bar: var(--ig-gray-600); color: var(--ig-gray-700); }
 
         .heat {
             background: var(--heat);
@@ -558,7 +560,7 @@ app-pivot-ev-charging {
     }
 
     /* ---------- Status pills: same shades as the heatmap, plus an icon, so the state doesn't rely on colour.
-       Indigo light: warn-200 + gray-900 (8.3:1), error-100 + error-900 (4.9:1). Cells under 98% never get a trend
+       Text is the shade's contrast colour, 4.8:1 or more in all 8 themes. Cells under 98% never get a trend
        arrow, so ::before is free for the icon. ---------- */
     igx-pivot-grid :is(.status-warn, .status-error) > *,
     .sw:is(.warn, .err) {
@@ -584,13 +586,13 @@ app-pivot-ev-charging {
     igx-pivot-grid .status-warn > *,
     .sw.warn {
         background: var(--ig-warn-200);
-        color: var(--ig-gray-900);
+        color: var(--ig-warn-200-contrast);
     }
 
     igx-pivot-grid .status-error > *,
     .sw.err {
         background: var(--ig-error-100);
-        color: var(--ig-error-900);
+        color: var(--ig-error-100-contrast);
     }
 
     igx-pivot-grid .status-warn > *::before,
