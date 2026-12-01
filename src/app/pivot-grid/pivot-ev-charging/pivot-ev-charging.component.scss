@@ -155,10 +155,6 @@ app-pivot-ev-charging {
         color: var(--ig-gray-900);
     }
 
-    .kpi[data-status='error'] .kpi-value {
-        color: var(--ig-error-500);
-    }
-
     .kpi-num {
         white-space: nowrap;
     }
