@@ -101,7 +101,11 @@ app-pivot-ev-charging {
     }
 
     .kpi[data-status='warning'] { --accent: var(--ig-warn-500); }
-    .kpi[data-status='error'] { --accent: var(--ig-error-500); }
+    /* Error cards also get the card's own outline in error-500 (public card token). */
+    .kpi[data-status='error'] {
+        --accent: var(--ig-error-500);
+        --ig-card-outline-color: var(--ig-error-500);
+    }
 
     .kpi:is([data-status='warning'], [data-status='error'])::before {
         content: '';
