@@ -1,0 +1,127 @@
+@if (!docs()) {
+<header class="page-header">
+  <div class="title">
+    <p class="eyebrow">Pivot Grid Sample</p>
+    <h1>EV Charging Network Performance</h1>
+    <p class="lead">Kestrel Charge: 212 fast-charging sites in 8 European countries. January {{ cal.prevYear }} to {{ monthName(cal.lastMonth) }} {{ cal.year }}.</p>
+  </div>
+  <div class="actions">
+    <igx-buttongroup class="views" aria-label="Saved views">
+      @for (v of views; track v.id) {
+        <button igxButton type="button" [selected]="active() === v.id" (click)="show(v.id)">{{ v.label }}</button>
+      }
+    </igx-buttongroup>
+    <button igxButton="outlined" type="button" (click)="exportExcel()">
+      <igx-icon family="material">file_download</igx-icon>Export to Excel
+    </button>
+  </div>
+</header>
+
+<section class="kpis" aria-label="Key figures">
+  @for (k of cards(); track k.label) {
+    <igx-card class="kpi" [attr.data-status]="k.status">
+      <igx-card-content>
+      <p class="kpi-label">@if (k.live) {<igx-badge dot type="success" class="live-dot" title="Updates live"></igx-badge><span class="visually-hidden">Live: </span>}{{ k.label }}</p>
+      <p class="kpi-value"><span class="kpi-num">{{ k.value }}</span>@if (k.unit) { <span class="kpi-unit">{{ k.unit }}</span>}</p>
+      <p class="kpi-change-row">
+        @if (k.change; as c) {
+          <span class="kpi-change" [class.good]="c.good" [class.bad]="!c.good">{{ c.up ? '▲' : '▼' }} {{ c.text }}</span>
+        }
+        <span class="kpi-comparison">{{ k.comparison }}</span>
+      </p>
+      </igx-card-content>
+      @if (k.action) {
+        <igx-card-actions class="kpi-actions">
+          <button igxButton="flat" type="button" class="kpi-action" (click)="show(k.action.view)">
+            {{ k.action.label }}<igx-icon family="material">arrow_forward</igx-icon>
+          </button>
+        </igx-card-actions>
+      }
+    </igx-card>
+  }
+</section>
+}
+
+@if (!docs()) {
+<section class="quick-filters" aria-label="Quick filters">
+  <span class="qf-label">Power tier</span>
+  @for (t of tiers; track t.label) {
+    <igx-chip [attr.data-tier]="t.cls" [selected]="selectedTiers().has(t.label)" [attr.aria-pressed]="selectedTiers().has(t.label)"
+              (click)="toggleTier(t.label)">
+      <igx-icon igxPrefix family="material">ev_station</igx-icon>
+      {{ t.label }}
+    </igx-chip>
+  }
+  @if (selectedTiers().size) {
+    <button igxButton="flat" type="button" class="qf-clear" (click)="clearTiers()">Show all tiers</button>
+  }
+</section>
+}
+
+<main class="pivot-layout" [class.fields-open]="fieldsOpen()">
+  <igx-pivot-grid #grid
+    class="pivot"
+    [data]="data"
+    [pivotConfiguration]="config"
+    [pivotUI]="{ showConfiguration: true, showRowHeaders: true }"
+    [defaultExpandState]="true"
+    [rowSelection]="'single'"
+    [height]="null"
+    (rowSelectionChanging)="hasSelection.set($event.newSelection.length > 0)">
+    <igx-grid-toolbar>
+      <igx-grid-toolbar-title>{{ toolbarTitle() }}</igx-grid-toolbar-title>
+      <igx-grid-toolbar-actions>
+      <button igxButton="flat" type="button" class="reset-toggle" (click)="reset()" [igxTooltipTarget]="resetTip">
+        <igx-icon family="material">refresh</igx-icon>Reset
+      </button>
+      <div #resetTip="tooltip" igxTooltip>Back to the view's starting layout</div>
+      <button #legendBtn igxButton="flat" type="button" class="legend-toggle"
+              aria-controls="cell-legend" [attr.aria-expanded]="legendOpen()" (click)="toggleLegend()" [igxTooltipTarget]="legendTip">
+        <igx-icon family="material">info</igx-icon>Legend
+      </button>
+      <div #legendTip="tooltip" igxTooltip>What the cell colours and marks mean</div>
+      <button igxButton="outlined" type="button" class="fields-toggle" [attr.aria-pressed]="fieldsOpen()"
+              (click)="fieldsOpen.set(!fieldsOpen())" [igxTooltipTarget]="fieldsTip">
+        <igx-icon family="material">view_column</igx-icon>Fields
+      </button>
+      <div #fieldsTip="tooltip" igxTooltip>{{ fieldsOpen() ? 'Hide' : 'Show' }} the field list</div>
+      </igx-grid-toolbar-actions>
+    </igx-grid-toolbar>
+    <ng-template igxPivotValueChip let-value>{{ value.aggregate.key === 'SUM' ? 'Sum of ' + value.displayName : value.displayName }}</ng-template>
+  </igx-pivot-grid>
+  @if (fieldsOpen()) {
+    <igx-pivot-data-selector [grid]="grid"></igx-pivot-data-selector>
+  }
+  @if (legendOpen()) {
+    <aside #legendPanel id="cell-legend" class="legend-panel" role="dialog" aria-labelledby="cell-legend-title" (keydown.escape)="closeLegend()">
+      <header class="legend-head">
+        <h2 id="cell-legend-title">Cell styles</h2>
+        <button igxIconButton="flat" type="button" aria-label="Close cell styles" (click)="closeLegend()">
+          <igx-icon family="material">close</igx-icon>
+        </button>
+      </header>
+      <div class="legend">
+      @if (active() === 'vendor') {
+        <span class="lg heat-scale">
+          <span>Uptime heatmap</span>
+          <span class="hs heat-0">99%+</span><span class="hs heat-1">98.5</span><span class="hs heat-2">98</span>
+          <span class="hs heat-3">97</span><span class="hs heat-4">93</span><span class="hs heat-5">&lt;93%</span>
+        </span>
+      } @else {
+        <span class="lg"><span class="sw bar"></span>Utilization data bar (scale 0 to 35%)</span>
+        @if (active() === 'weekends') { <span class="lg"><span class="sw bar hot"></span>25% or more: expansion candidate</span> }
+        <span class="lg"><span class="sw bar low"></span>Under 8%: under-used</span>
+      }
+      @if (active() === 'overview') {
+        <span class="lg"><span class="sw warn">97.4%</span>97 to 98%: at risk</span>
+        <span class="lg"><span class="sw err">96.8%</span>Under 97%: target missed</span>
+        <span class="lg"><span class="sw trend"><b class="up">▲</b><b class="down">▼</b></span>Change vs previous period (quarter vs quarter, {{ cal.year }} vs {{ cal.prevYear }})</span>
+      }
+      @if (active() !== 'vendor') { <span class="lg"><span class="sw target"></span>Capacity threshold 25%</span> }
+      @if (active() === 'overview' && hasSelection()) { <span class="lg"><span class="sw selected"></span>Selected row</span> }
+      <span class="lg units">Units: {{ active() === 'vendor' ? 'Uptime in %' : active() === 'weekends' ? 'Energy in MWh · Avg kWh = energy per session' : 'Energy in MWh · Revenue in €k' }}</span>
+    </div>
+    </aside>
+  }
+</main>
+

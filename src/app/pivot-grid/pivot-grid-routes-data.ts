@@ -9,5 +9,7 @@ export const pivotGridsRoutesData = {
     'pivot-grid-styling': { displayName: 'Pivot Grid Styling', parentName: 'Pivot Grid' },
     'pivot-grid-noop-persistence': { displayName: 'Pivot Noop Grid with State Persistence', parentName: 'Pivot Grid' },
     'pivot-grid-about': { displayName: 'Pivot Grid About', parentName: 'Pivot Grid' },
-    'pivot-grid-layout': { displayName: 'Pivot Grid Layout', parentName: 'Pivot Grid' }
+    'pivot-grid-layout': { displayName: 'Pivot Grid Layout', parentName: 'Pivot Grid' },
+    'pivot-grid-ev-charging': { displayName: 'Pivot Grid EV Charging Network', parentName: 'Pivot Grid' },
+    'pivot-grid-ev-charging-docs': { displayName: 'Pivot Grid EV Charging Network (docs)', parentName: 'Pivot Grid' }
 };
