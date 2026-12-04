@@ -1,0 +1,233 @@
+:host {
+    display: block;
+    height: 100%;
+}
+
+// The grid takes the theme's font family, not the font of the page around it.
+.jazz-grid {
+    --ig-size: var(--ig-size-large);
+    font-family: var(--ig-font-family);
+}
+
+// Cell icons keep one size, whatever the size of the grid.
+.jazz-grid igx-icon {
+    --ig-icon-size: 18px;
+}
+
+.artist-search {
+    --ig-size: var(--ig-size-small);
+    width: 280px;
+}
+
+.artist-search igx-icon {
+    --ig-icon-size: 20px;
+}
+
+.artist,
+.album,
+.status,
+.tour-dates,
+.rating,
+.song-title,
+.likes {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.artist,
+.album {
+    gap: 16px;
+}
+
+.artist__avatar,
+.album__cover {
+    --ig-avatar-size: 40px;
+    flex: none;
+}
+
+.artist__text,
+.album__text,
+.two-lines {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.artist__name,
+.artist__instrument,
+.album__name,
+.album__label,
+.status__text,
+.tour-dates span,
+.song-title__text,
+.two-lines span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+// The subtitle 2 type style of the theme.
+.artist__name,
+.album__name,
+.song-title__text {
+    font-family: var(--ig-subtitle-2-font-family, var(--ig-font-family));
+    font-size: var(--ig-subtitle-2-font-size);
+    font-weight: var(--ig-subtitle-2-font-weight);
+    line-height: var(--ig-subtitle-2-line-height);
+    letter-spacing: var(--ig-subtitle-2-letter-spacing);
+    color: var(--ig-gray-900);
+}
+
+// The caption type style of the theme, a shade lighter than the text.
+.artist__instrument,
+.album__label,
+.two-lines__secondary,
+.tour-dates--none {
+    font-family: var(--ig-caption-font-family, var(--ig-font-family));
+    font-size: var(--ig-caption-font-size);
+    font-weight: var(--ig-caption-font-weight);
+    line-height: var(--ig-caption-line-height);
+    letter-spacing: var(--ig-caption-letter-spacing);
+    color: var(--ig-gray-700);
+}
+
+// The style chips, the status dots and the award chips take one palette colour per value: a dark
+// shade on a light surface and a lighter shade of the same colour on a dark one, so that they keep
+// their contrast against the row.
+.style-chip,
+.award-chip {
+    --ig-size: var(--ig-size-medium);
+    --ig-chip-border-color: var(--chip-color);
+    --ig-chip-hover-border-color: var(--chip-color);
+    --ig-chip-focus-border-color: var(--chip-color);
+}
+
+.style-chip[data-style="Vocal Jazz"],
+.award-chip[data-award="Nominated"] {
+    --chip-color: var(--ig-gray-900);
+}
+
+.style-chip[data-style="Afro Jazz"],
+.award-chip[data-award="Grammy winner"] {
+    --chip-color: light-dark(var(--ig-warn-900), var(--ig-warn-300));
+}
+
+.style-chip[data-style="Cool Jazz"] {
+    --chip-color: light-dark(var(--ig-info-700), var(--ig-info-300));
+}
+
+.style-chip[data-style="Latin Jazz"] {
+    --chip-color: light-dark(var(--ig-error-900), var(--ig-error-300));
+}
+
+.style-chip[data-style="Jazz Fusion"] {
+    --chip-color: light-dark(var(--ig-success-800), var(--ig-success-300));
+}
+
+.award-chip igx-icon {
+    color: var(--chip-color);
+}
+
+.format-chips {
+    display: flex;
+    gap: 8px;
+}
+
+.format-chip {
+    --ig-size: var(--ig-size-medium);
+    --ig-chip-background: var(--ig-gray-300);
+}
+
+.status {
+    gap: 8px;
+}
+
+.status__dot {
+    --ig-badge-dot-size: 10px;
+    --ig-badge-elevation: var(--ig-elevation-0);
+    --ig-badge-background-color: var(--status-color);
+}
+
+.status__dot[data-status="On Tour"],
+.status__dot[data-type="Vocal"] {
+    --status-color: light-dark(var(--ig-success-900), var(--ig-success-200));
+}
+
+.status__dot[data-status="In Studio"],
+.status__dot[data-type="Instrumental"] {
+    --status-color: light-dark(var(--ig-info-800), var(--ig-info-200));
+}
+
+.status__dot[data-status="On Break"] {
+    --status-color: light-dark(var(--ig-warn-500), var(--ig-warn-300));
+}
+
+.tour-dates,
+.song-title,
+.likes {
+    gap: 8px;
+}
+
+.tour-dates igx-icon,
+.likes igx-icon {
+    color: var(--ig-gray-700);
+}
+
+.rating {
+    gap: 2px;
+}
+
+.rating__star {
+    color: light-dark(var(--ig-warn-500), var(--ig-warn-300));
+}
+
+.rating__star[data-star="star_border"] {
+    color: var(--ig-gray-600);
+}
+
+.rating__value {
+    margin-inline-start: 6px;
+    color: var(--ig-gray-700);
+}
+
+// A neutral bar: the popularity is a measure, not a state.
+.popularity {
+    --ig-linear-bar-fill-color-default: var(--ig-gray-700);
+    --ig-linear-bar-track-color: var(--ig-gray-300);
+
+    width: 100%;
+}
+
+// Centred across the whole cell, padding included: two stock icon buttons can be wider than the
+// cell's content box. Flat icon buttons are primary-coloured in some themes, which fades on hovered
+// and selected rows, so the icons take the colour of the text, and a favorite's heart the secondary colour.
+.actions {
+    --ig-size: var(--ig-size-medium);
+
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+    gap: 4px;
+}
+
+.actions button {
+    --action-color: var(--ig-gray-900);
+    --ig-flat-icon-button-foreground: var(--action-color);
+    --ig-flat-icon-button-hover-foreground: var(--action-color);
+    --ig-flat-icon-button-focus-foreground: var(--action-color);
+    --ig-flat-icon-button-focus-hover-foreground: var(--action-color);
+    --ig-flat-icon-button-active-foreground: var(--action-color);
+
+    flex: none;
+}
+
+.actions .actions__favorite[aria-pressed="true"] {
+    --action-color: var(--ig-secondary-500);
+}
+
+// The Excel-style filter menu keeps the medium size, so that it fits in the sample's height.
+.jazz-grid ::ng-deep igx-grid-excel-style-filtering {
+    --ig-size: var(--ig-size-medium);
+}

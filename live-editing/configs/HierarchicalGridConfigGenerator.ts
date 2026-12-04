@@ -33,6 +33,12 @@ export class HierarchicalGridConfigGenerator implements IConfigGenerator {
         const configs = new Array<Config>();
 
         configs.push(new Config({
+            component: 'HierarchicalGridOverviewComponent',
+            additionalFiles: ['/src/app/data/jazz-catalogue.ts'],
+            appConfig: BaseAppConfig
+        }));
+
+        configs.push(new Config({
             additionalFiles: ['/src/app/directives/prevent-scroll.directive.ts', '/src/app/data/singersData.ts',
                 '/src/app/hierarchical-grid/models.ts'],
             appConfig: BaseAppConfig,
