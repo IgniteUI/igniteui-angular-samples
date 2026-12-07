@@ -38,6 +38,12 @@ export class TreeGridConfigGenerator implements IConfigGenerator {
     public generateConfigs(): Config[] {
         const configs = new Array<Config>();
 
+        configs.push(new Config({
+            component: 'TreeGridOverviewComponent',
+            additionalFiles: ['/src/app/data/team-workload.ts', '/src/app/data/team-workload-icons.ts'],
+            appConfig: BaseAppConfig
+        }));
+
         // TreeGrid Row Edit Sample
         configs.push(new Config({
             additionalFiles: ['/src/app/directives/prevent-scroll.directive.ts', '/src/app/tree-grid/data/employees-flat.ts'],

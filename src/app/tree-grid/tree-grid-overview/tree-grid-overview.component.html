@@ -1,0 +1,119 @@
+<igx-tree-grid #grid
+    class="workload-grid"
+    [data]="data"
+    primaryKey="ID"
+    foreignKey="ParentID"
+    [expansionDepth]="0"
+    [expansionStates]="expansionStates"
+    [rowHeight]="51"
+    rowSelection="multipleCascade"
+    [rowEditable]="true"
+    [allowFiltering]="true"
+    filterMode="excelStyleFilter"
+    [moving]="true"
+    [sortingOptions]="singleSort"
+    [sortingExpressions]="sorting"
+    (rowEditEnter)="keepTotalsReadOnly($event)"
+    (rowEditDone)="refreshTotals()">
+
+    <igx-grid-toolbar>
+        <igx-grid-toolbar-title>Team workload</igx-grid-toolbar-title>
+        <igx-grid-toolbar-actions>
+            <igx-grid-toolbar-hiding></igx-grid-toolbar-hiding>
+            <igx-grid-toolbar-pinning></igx-grid-toolbar-pinning>
+            <igx-grid-toolbar-exporter (exportStarted)="excludeActions($event)"></igx-grid-toolbar-exporter>
+        </igx-grid-toolbar-actions>
+    </igx-grid-toolbar>
+
+    <igx-column field="Name" header="Name" width="324px" [pinned]="true" [sortable]="true" [editable]="false">
+        <ng-template igxCell let-cell="cell">
+            <div class="name">
+                @if (cell.row.data.Photo) {
+                    <igx-avatar class="name__avatar" shape="rounded" [src]="photoFolder + cell.row.data.Photo"></igx-avatar>
+                } @else {
+                    <igx-avatar class="name__avatar name__avatar--group" shape="rounded" aria-hidden="true">
+                        <igx-icon class="name__icon" family="team-workload" [name]="cell.row.data.Icon"></igx-icon>
+                    </igx-avatar>
+                }
+                <div class="name__text">
+                    <span class="name__primary">{{ cell.value }}</span>
+                    <span class="name__secondary">{{ cell.row.data.Role ?? cell.row.data.Details }}</span>
+                </div>
+            </div>
+        </ng-template>
+    </igx-column>
+    <igx-column field="Status" header="Status" width="139px" [sortable]="true" [editable]="false">
+        <ng-template igxCell let-status>
+            <div class="status">
+                <igx-badge class="status__dot" [attr.data-status]="status" dot outlined aria-hidden="true"></igx-badge>
+                <span class="status__text">{{ status }}</span>
+            </div>
+        </ng-template>
+    </igx-column>
+    <igx-column field="Projects" header="Projects" width="150px" [sortable]="true" [editable]="false">
+        <ng-template igxCell let-projects>
+            <div class="projects">
+                @for (project of projects.split(', '); track $index) {
+                    <igx-chip class="project-chip" outlined [tabIndex]="-1">{{ project }}</igx-chip>
+                }
+            </div>
+        </ng-template>
+    </igx-column>
+    <igx-column field="Remote" header="Remote" dataType="boolean" width="104px" [sortable]="true" [editable]="false"></igx-column>
+    <igx-column field="Workload" header="Workload" width="176px" [sortable]="true" [editable]="false" [formatter]="formatPercent">
+        <ng-template igxCell let-workload>
+            <div class="workload">
+                <igx-linear-bar class="workload__bar" [value]="workload" [textVisibility]="false" [animate]="false" aria-hidden="true"></igx-linear-bar>
+                <span class="workload__value">{{ formatPercent(workload) }}</span>
+            </div>
+        </ng-template>
+    </igx-column>
+    <igx-column field="Allocated" header="Allocated" dataType="number" width="116px" [sortable]="true" [editable]="true" [formatter]="formatHours"></igx-column>
+    <igx-column field="Capacity" header="Capacity" dataType="number" width="116px" [sortable]="true" [editable]="false" [formatter]="formatHours"></igx-column>
+    <igx-column field="WeeklyHours" header="Weekly hours" width="148px" [filterable]="false" [editable]="false" [formatter]="formatWeeklyHours">
+        <ng-template igxCell let-hours let-cell="cell">
+            <div class="weekly-hours" role="img" [attr.aria-label]="weeklyHoursLabel(hours)">
+                @for (week of hours; track $index) {
+                    <span class="weekly-hours__bar" [style.height.%]="barHeight(week, cell.row.data.Capacity)"></span>
+                }
+            </div>
+        </ng-template>
+    </igx-column>
+    <igx-column field="Tasks" header="Tasks" dataType="number" width="96px" [sortable]="true" [editable]="false"></igx-column>
+    <igx-column field="Performance" header="Performance" width="164px" [sortable]="true" [editable]="false" [formatter]="formatRating">
+        <ng-template igxCell let-rating>
+            <div class="rating" role="img" [attr.aria-label]="'Rated ' + formatRating(rating) + ' out of 5'">
+                @for (star of ratingStars(rating); track $index) {
+                    <span class="rating__star" [attr.data-star]="star">
+                        <igx-icon class="rating__outline" family="team-workload" name="star_border"></igx-icon>
+                        <igx-icon class="rating__fill" family="team-workload" name="star"></igx-icon>
+                    </span>
+                }
+                <span class="rating__value" aria-hidden="true">{{ formatRating(rating) }}</span>
+            </div>
+        </ng-template>
+    </igx-column>
+    <igx-column field="Location" header="Location" width="132px" [sortable]="true" [editable]="false">
+        <ng-template igxCell let-location>
+            <div class="location">
+                <igx-icon class="location__icon" family="team-workload" name="location_on" aria-hidden="true"></igx-icon>
+                <span class="location__text">{{ location }}</span>
+            </div>
+        </ng-template>
+    </igx-column>
+    <igx-column header="Actions" width="84px" [filterable]="false" [editable]="false">
+        <ng-template igxCell let-cell="cell">
+            <div class="actions" (click)="keepFromGrid($event)" (keydown)="keepFromGrid($event)">
+                <button igxIconButton="flat" type="button" [disabled]="!cell.row.data.Role"
+                    [attr.aria-label]="'Edit ' + cell.row.data.Name" (click)="editRow(cell.row)">
+                    <igx-icon family="team-workload" name="edit"></igx-icon>
+                </button>
+                <button igxIconButton="flat" type="button" [attr.aria-label]="'Delete ' + cell.row.data.Name" (click)="deleteRow(cell.row)">
+                    <igx-icon family="team-workload" name="delete"></igx-icon>
+                </button>
+            </div>
+        </ng-template>
+    </igx-column>
+
+    <igx-paginator [perPage]="50" [selectOptions]="[5, 10, 15, 25, 50]"></igx-paginator>
+</igx-tree-grid>
