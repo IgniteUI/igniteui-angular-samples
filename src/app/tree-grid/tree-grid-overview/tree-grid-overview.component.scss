@@ -80,8 +80,10 @@
     color: var(--ig-gray-700);
 }
 
-// The status dots take one palette colour per status: a dark shade on a light surface and a lighter
-// shade of the same colour on a dark one, so that they keep their contrast against the row.
+// Available and Overloaded mix a shade of their palette colour with --ig-gray-900, which is near black in
+// a light theme and near white in a dark one. Their dot is a little darker on a light row and lighter on
+// a dark one, so that it keeps its contrast against the row. At capacity keeps the warn colour, which
+// stands out on a dark row as it is.
 .status {
     gap: 8px;
 }
@@ -93,7 +95,7 @@
 }
 
 .status__dot[data-status="Available"] {
-    --status-color: var(--ig-success-900);
+    --status-color: color-mix(in srgb, var(--ig-success-700) 75%, var(--ig-gray-900));
 }
 
 .status__dot[data-status="At capacity"] {
@@ -101,11 +103,21 @@
 }
 
 .status__dot[data-status="Overloaded"] {
-    --status-color: var(--ig-error-700);
+    --status-color: color-mix(in srgb, var(--ig-error-600) 70%, var(--ig-gray-900));
 }
 
 .projects {
     gap: 6px;
+}
+
+// The projects as one line of text for screen readers, which skip the chips.
+.projects__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 // Outlined chips in the colour of the text.
@@ -147,7 +159,9 @@
     background: var(--ig-gray-500);
 }
 
+// Fills the cell, so that the stars start at its left edge, although the number column aligns to the end.
 .rating {
+    flex: 1;
     gap: 2px;
 }
 
@@ -208,6 +222,21 @@
     --ig-flat-icon-button-active-foreground: var(--action-color);
 
     flex: none;
+}
+
+// Workload and Performance are number columns, for their filter conditions, but their headers keep the
+// label first and the icons last, as in a text column, above the bar and the stars that start at the left.
+.workload-grid ::ng-deep .text-header {
+    text-align: start;
+}
+
+.workload-grid ::ng-deep .text-header .igx-grid-th__icons {
+    order: 0;
+    justify-content: flex-end;
+}
+
+.workload-grid ::ng-deep .text-header .sort-icon {
+    order: 0;
 }
 
 // The Excel-style filter menu keeps the medium size, so that it fits in the sample's height.

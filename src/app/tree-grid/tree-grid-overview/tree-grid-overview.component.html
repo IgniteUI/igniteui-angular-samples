@@ -13,6 +13,7 @@
     [moving]="true"
     [sortingOptions]="singleSort"
     [sortingExpressions]="sorting"
+    (columnInit)="pinNameWhileWide($event)"
     (rowEditEnter)="keepTotalsReadOnly($event)"
     (rowEditDone)="refreshTotals()">
 
@@ -25,11 +26,11 @@
         </igx-grid-toolbar-actions>
     </igx-grid-toolbar>
 
-    <igx-column field="Name" header="Name" width="324px" [pinned]="true" [sortable]="true" [editable]="false">
+    <igx-column field="Name" header="Name" width="324px" [sortable]="true" [editable]="false">
         <ng-template igxCell let-cell="cell">
             <div class="name">
                 @if (cell.row.data.Photo) {
-                    <igx-avatar class="name__avatar" shape="rounded" [src]="photoFolder + cell.row.data.Photo"></igx-avatar>
+                    <igx-avatar class="name__avatar" shape="rounded" [src]="photoFolder + cell.row.data.Photo" aria-hidden="true"></igx-avatar>
                 } @else {
                     <igx-avatar class="name__avatar name__avatar--group" shape="rounded" aria-hidden="true">
                         <igx-icon class="name__icon" family="team-workload" [name]="cell.row.data.Icon"></igx-icon>
@@ -53,14 +54,15 @@
     <igx-column field="Projects" header="Projects" width="150px" [sortable]="true" [editable]="false">
         <ng-template igxCell let-projects>
             <div class="projects">
+                <span class="projects__text">{{ projects }}</span>
                 @for (project of projects.split(', '); track $index) {
-                    <igx-chip class="project-chip" outlined [tabIndex]="-1">{{ project }}</igx-chip>
+                    <igx-chip class="project-chip" outlined inert>{{ project }}</igx-chip>
                 }
             </div>
         </ng-template>
     </igx-column>
-    <igx-column field="Remote" header="Remote" dataType="boolean" width="104px" [sortable]="true" [editable]="false"></igx-column>
-    <igx-column field="Workload" header="Workload" width="176px" [sortable]="true" [editable]="false" [formatter]="formatPercent">
+    <igx-column field="Remote" header="Remote" dataType="boolean" width="116px" [sortable]="true" [editable]="false"></igx-column>
+    <igx-column field="Workload" header="Workload" dataType="number" headerClasses="text-header" width="176px" [sortable]="true" [editable]="false" [formatter]="formatPercent">
         <ng-template igxCell let-workload>
             <div class="workload">
                 <igx-linear-bar class="workload__bar" [value]="workload" [textVisibility]="false" [animate]="false" aria-hidden="true"></igx-linear-bar>
@@ -68,8 +70,8 @@
             </div>
         </ng-template>
     </igx-column>
-    <igx-column field="Allocated" header="Allocated" dataType="number" width="116px" [sortable]="true" [editable]="true" [formatter]="formatHours"></igx-column>
-    <igx-column field="Capacity" header="Capacity" dataType="number" width="116px" [sortable]="true" [editable]="false" [formatter]="formatHours"></igx-column>
+    <igx-column field="Allocated" header="Allocated" dataType="number" width="128px" [sortable]="true" [editable]="true" [formatter]="formatHours"></igx-column>
+    <igx-column field="Capacity" header="Capacity" dataType="number" width="128px" [sortable]="true" [editable]="false" [formatter]="formatHours"></igx-column>
     <igx-column field="WeeklyHours" header="Weekly hours" width="148px" [filterable]="false" [editable]="false" [formatter]="formatWeeklyHours">
         <ng-template igxCell let-hours let-cell="cell">
             <div class="weekly-hours" role="img" [attr.aria-label]="weeklyHoursLabel(hours)">
@@ -79,8 +81,8 @@
             </div>
         </ng-template>
     </igx-column>
-    <igx-column field="Tasks" header="Tasks" dataType="number" width="96px" [sortable]="true" [editable]="false"></igx-column>
-    <igx-column field="Performance" header="Performance" width="164px" [sortable]="true" [editable]="false" [formatter]="formatRating">
+    <igx-column field="Tasks" header="Tasks" dataType="number" width="104px" [sortable]="true" [editable]="false"></igx-column>
+    <igx-column field="Performance" header="Performance" dataType="number" headerClasses="text-header" width="164px" [sortable]="true" [editable]="false" [formatter]="formatRating">
         <ng-template igxCell let-rating>
             <div class="rating" role="img" [attr.aria-label]="'Rated ' + formatRating(rating) + ' out of 5'">
                 @for (star of ratingStars(rating); track $index) {

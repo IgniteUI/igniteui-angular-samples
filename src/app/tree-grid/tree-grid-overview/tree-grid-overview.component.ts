@@ -1,4 +1,4 @@
-import { Component, ViewChild, inject } from '@angular/core';
+import { Component, DestroyRef, ViewChild, inject } from '@angular/core';
 import { first } from 'rxjs';
 import { IgxAvatarComponent } from 'igniteui-angular/avatar';
 import { IgxBadgeComponent } from 'igniteui-angular/badge';
@@ -106,6 +106,8 @@ export class TreeGridOverviewComponent {
     public singleSort: ISortingOptions = { mode: 'single' };
     public sorting: ISortingExpression[] = [{ fieldName: 'Workload', dir: SortingDirection.Desc, ignoreCase: true }];
 
+    private destroyRef = inject(DestroyRef);
+
     constructor() {
         // The icons of the cell templates, registered from SVG text in their own collection.
         const iconService = inject(IgxIconService);
@@ -135,6 +137,31 @@ export class TreeGridOverviewComponent {
 
     public weeklyHoursLabel(hours: number[]): string {
         return `Hours worked in the last 12 weeks: ${hours.join(', ')}`;
+    }
+
+    /**
+     * Pins Name only while the grid is at least 600 px wide: on a narrower grid, such as on a phone, the pinned column
+     * would leave no room to scroll the others into view. The first state is set as the column initializes, so that the
+     * grid renders it from the start. After that, the pin changes only when the width crosses 600 px, so a pin or unpin
+     * from the toolbar stays until then, and in the next frame, once the grid has taken its new width.
+     */
+    public pinNameWhileWide(column: IgxColumnComponent): void {
+        if (column.field !== 'Name') {
+            return;
+        }
+        let wide = this.grid.nativeElement.offsetWidth >= 600;
+        column.pinned = wide;
+        const observer = new ResizeObserver(([entry]) => {
+            const isWide = entry.contentRect.width >= 600;
+            if (isWide !== wide) {
+                wide = isWide;
+                requestAnimationFrame(() => {
+                    column.pinned = isWide;
+                });
+            }
+        });
+        observer.observe(this.grid.nativeElement);
+        this.destroyRef.onDestroy(() => observer.disconnect());
     }
 
     /** Departments and teams show totals, so their rows don't enter edit mode (double click, Enter or F2). */
