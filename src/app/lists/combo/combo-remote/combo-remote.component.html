@@ -80,7 +80,14 @@
                 @for (entry of log; track entry.id) {
                     <li class="log-entry">
                         <span class="log-name">{{ entry.title }}</span>
-                        <span class="log-result" [attr.data-status]="entry.status">{{ entry.result }}</span>
+                        <span class="log-result" [attr.data-status]="entry.status">
+                            @if (entry.code) {
+                                <igx-badge class="log-code" [type]="entry.code < 400 ? 'success' : 'warning'" [value]="entry.code"></igx-badge>
+                            }
+                            @if (entry.result) {
+                                <span>{{ entry.result }}</span>
+                            }
+                        </span>
                         <code class="log-detail">{{ entry.detail }}</code>
                     </li>
                 }
