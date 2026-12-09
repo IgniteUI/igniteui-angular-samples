@@ -29,7 +29,7 @@
         </igx-grid-toolbar-actions>
     </igx-grid-toolbar>
 
-    <igx-column field="Artist" header="Artist" width="206px" [sortable]="true">
+    <igx-column field="Artist" header="Artist" minWidth="206px" [sortable]="true">
         <ng-template igxCell let-cell="cell">
             <div class="artist">
                 @if (cell.row.data.Photo) {
@@ -49,8 +49,8 @@
             <igx-chip class="style-chip" [attr.data-style]="style" outlined [tabIndex]="-1">{{ style }}</igx-chip>
         </ng-template>
     </igx-column>
-    <igx-column field="Origin" header="Origin" width="188px" [sortable]="true"></igx-column>
-    <igx-column field="Debut" header="Debut" width="112px" [sortable]="true"></igx-column>
+    <igx-column field="Origin" header="Origin" minWidth="188px" [sortable]="true"></igx-column>
+    <igx-column field="Debut" header="Debut" width="120px" [sortable]="true"></igx-column>
     <igx-column field="Status" header="Status" width="124px" [sortable]="true">
         <ng-template igxCell let-status>
             <div class="status">
@@ -59,7 +59,7 @@
             </div>
         </ng-template>
     </igx-column>
-    <igx-column field="TourStart" header="Tour Dates" dataType="date" width="216px" [sortable]="true">
+    <igx-column field="TourStart" header="Tour Dates" dataType="date" minWidth="216px" [sortable]="true">
         <ng-template igxCell let-cell="cell">
             @if (cell.row.data.TourStart && cell.row.data.TourEnd) {
                 <div class="tour-dates">
@@ -72,7 +72,7 @@
         </ng-template>
     </igx-column>
     <igx-column field="AlbumCount" header="Albums" dataType="number" width="132px" [sortable]="true"></igx-column>
-    <igx-column field="GrammyWins" header="Grammy Awards" width="148px" [filterable]="false">
+    <igx-column field="GrammyWins" header="Grammy Awards" minWidth="160px" [filterable]="false">
         <ng-template igxCell let-cell="cell">
             <div class="two-lines">
                 <span class="two-lines__primary">{{ formatCount(cell.row.data.GrammyWins, 'win') }}</span>
@@ -80,7 +80,7 @@
             </div>
         </ng-template>
     </igx-column>
-    <igx-column field="MonthlyListeners" header="Monthly Listeners" width="184px" [sortable]="true" [formatter]="formatListeners">
+    <igx-column field="MonthlyListeners" header="Monthly Listeners" minWidth="200px" [sortable]="true" [formatter]="formatListeners">
         <ng-template igxCell let-cell="cell">
             <div class="two-lines">
                 <span class="two-lines__primary">{{ formatListeners(cell.row.data.MonthlyListeners) }}</span>
@@ -106,7 +106,7 @@
 
     <igx-row-island key="Albums" primaryKey="ID" [rowHeight]="54" [allowFiltering]="true" filterMode="excelStyleFilter"
         [moving]="true" [showExpandAll]="true" [sortingOptions]="singleSort">
-        <igx-column field="Album" header="Album" width="286px" [sortable]="true">
+        <igx-column field="Album" header="Album" minWidth="286px" [sortable]="true">
             <ng-template igxCell let-cell="cell">
                 <div class="album">
                     @if (cell.row.data.Cover) {
@@ -135,7 +135,7 @@
         <igx-column field="Duration" header="Duration" dataType="number" width="130px" [sortable]="true" [formatter]="formatMinutes"></igx-column>
         <igx-column field="Tracks" header="Tracks" dataType="number" width="120px" [sortable]="true"></igx-column>
         <igx-column field="Rating" header="Rating" width="180px" [sortable]="true" [formatter]="formatRating" [cellTemplate]="ratingTemplate"></igx-column>
-        <igx-column field="Format" header="Format" width="210px" [sortable]="true">
+        <igx-column field="Format" header="Format" minWidth="210px" [sortable]="true">
             <ng-template igxCell let-format>
                 <div class="format-chips">
                     @for (item of format.split(', '); track item) {
@@ -164,7 +164,7 @@
         <igx-row-island key="Songs" primaryKey="ID" [rowHeight]="48" [allowFiltering]="true" filterMode="excelStyleFilter"
             [moving]="true" [sortingOptions]="singleSort">
             <igx-column field="Number" header="No." dataType="number" width="80px" [sortable]="true" [filterable]="false" [formatter]="formatTrackNumber"></igx-column>
-            <igx-column field="Title" header="Title" width="210px" [sortable]="true">
+            <igx-column field="Title" header="Title" minWidth="210px" [sortable]="true">
                 <ng-template igxCell let-title>
                     <div class="song-title">
                         <igx-icon aria-hidden="true">music_note</igx-icon>
@@ -172,7 +172,7 @@
                     </div>
                 </ng-template>
             </igx-column>
-            <igx-column field="Composer" header="Composer" width="210px" [sortable]="true"></igx-column>
+            <igx-column field="Composer" header="Composer" minWidth="210px" [sortable]="true"></igx-column>
             <igx-column field="Type" header="Type" width="154px" [sortable]="true">
                 <ng-template igxCell let-type>
                     <div class="status">
