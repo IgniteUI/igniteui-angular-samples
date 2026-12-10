@@ -249,7 +249,6 @@ Components, React and Blazor. The repo configures it for VS Code in `.vscode/mcp
 Claude Code in `.mcp.json`, both starting it with `npx -y igniteui-theming igniteui-theming-mcp`.
 If its tools are not available, ask the user to enable the server and reload the editor.
 
-- Call `detect_platform` once first. It reads `package.json` and returns `angular`.
 - Look up the CSS variables of a component with `get_component_design_tokens` instead of guessing
   their names.
 - Look up a palette color with `get_color`, for example `{ color: "success", variant: "500" }`,
