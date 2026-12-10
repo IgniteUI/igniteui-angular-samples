@@ -31,7 +31,7 @@ $custom-icon-button: outlined-icon-button-theme(
 
 
 :host {
-    @include theme($palette: $dark-material-palette);
+    @include theme($palette: $dark-material-palette, $exclude: (core));
     @include tokens($custom-query-builder);
     @include tokens($custom-input-group);
     @include tokens($custom-chip);

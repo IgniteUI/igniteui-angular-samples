@@ -31,21 +31,21 @@ body {
 // prebuilt stylesheets loaded through the `igniteui-theme` link (see above).
 
 .light-theme {
-    @include theme($palette: $palette, $schema: $light-material-schema);
+    @include theme($palette: $palette, $schema: $light-material-schema, $exclude: (core));
 }
 
 .dark-theme {
     background: #333;
     color: #fff;
-    @include theme($palette: $green-palette, $schema: $dark-material-schema);
+    @include theme($palette: $green-palette, $schema: $dark-material-schema, $exclude: (core));
 
     .grid-chart-contextmenu-wrapper {
-        @include theme($palette: $dark-fluent-excel-palette, $schema: $dark-fluent-schema);
+        @include theme($palette: $dark-fluent-excel-palette, $schema: $dark-fluent-schema, $exclude: (core));
     }
 }
 
 .fin-dark-theme {
-    @include theme($palette: $green-palette, $schema: $dark-material-schema);
+    @include theme($palette: $green-palette, $schema: $dark-material-schema, $exclude: (core));
     background: #333;
 
     ::-moz-placeholder {

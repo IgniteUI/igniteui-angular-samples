@@ -175,7 +175,7 @@ igx-expansion-panel-body {
         }
 
         ::ng-deep {
-            @include theme($palette: $custom-dark-palette, $schema: $dark-material-schema);
+            @include theme($palette: $custom-dark-palette, $schema: $dark-material-schema, $exclude: (core));
             @include mat.all-component-colors($custom-mat-dark-theme);
 
             .primary {
@@ -230,7 +230,7 @@ igx-expansion-panel-body {
     }
 
     ::ng-deep {
-        @include theme($igx-light-palette);
+        @include theme($igx-light-palette, $exclude: (core));
         @include mat.all-component-themes($custom-mat-light-theme);
 
         .mat-mdc-slider.secondary .mdc-slider__track--inactive,
