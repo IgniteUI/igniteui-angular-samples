@@ -129,6 +129,8 @@
                         <igx-icon igxPrefix aria-hidden="true">star</igx-icon>
                         {{ award }}
                     </igx-chip>
+                } @else {
+                    <span class="award--none">No awards</span>
                 }
             </ng-template>
         </igx-column>
