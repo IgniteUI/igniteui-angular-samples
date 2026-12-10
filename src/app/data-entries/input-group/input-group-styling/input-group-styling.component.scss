@@ -18,8 +18,7 @@
 
         @include theme(
             $palette: $light-indigo-palette,
-            $schema: $light-indigo-schema,
-            $exclude: (core)
+            $schema: $light-indigo-schema
         );
 
         .igx-input-group {

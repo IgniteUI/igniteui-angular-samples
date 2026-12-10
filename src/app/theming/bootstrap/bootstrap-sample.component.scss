@@ -71,7 +71,7 @@ $dark-secondary: color($custom-dark-palette, "secondary");
         }
 
         ::ng-deep {
-            @include theme($palette: $light-bootstrap-palette, $schema: $light-bootstrap-schema, $exclude: (core));
+            @include theme($palette: $light-bootstrap-palette, $schema: $light-bootstrap-schema);
 
             $theme-colors: (
                 "primary": $light-primary,
@@ -110,7 +110,7 @@ $dark-secondary: color($custom-dark-palette, "secondary");
         }
 
         ::ng-deep {
-            @include theme($palette: $custom-dark-theme-palette, $schema: $dark-bootstrap-schema, $exclude: (core));
+            @include theme($palette: $custom-dark-theme-palette, $schema: $dark-bootstrap-schema);
 
             .accordion {
                 .accordion-header,
