@@ -1,0 +1,208 @@
+:host {
+    display: block;
+    height: 100%;
+}
+
+// The grid takes the theme's font family, not the font of the page around it.
+.jazz-grid {
+    --ig-size: var(--ig-size-large);
+    font-family: var(--ig-font-family);
+}
+
+// Cell icons keep one size, whatever the size of the grid.
+.jazz-grid igx-icon {
+    --ig-icon-size: 18px;
+}
+
+// The toolbar actions make their children flex containers, which shrinks the input box to its content.
+.artist-search {
+    --ig-size: var(--ig-size-small);
+    display: grid;
+    width: 280px;
+}
+
+.artist-search igx-icon {
+    --ig-icon-size: 20px;
+}
+
+// The clear button takes the colour of the input's suffix, as an icon there does. Flat icon buttons
+// are primary-coloured in some themes.
+.artist-search__clear {
+    --ig-flat-icon-button-foreground: currentColor;
+    --ig-flat-icon-button-hover-foreground: currentColor;
+    --ig-flat-icon-button-focus-foreground: currentColor;
+    --ig-flat-icon-button-focus-hover-foreground: currentColor;
+    --ig-flat-icon-button-active-foreground: currentColor;
+}
+
+.artist,
+.album,
+.status,
+.tour-dates,
+.rating,
+.song-title,
+.likes {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.artist,
+.album {
+    gap: 16px;
+}
+
+.artist__avatar,
+.album__cover {
+    --ig-avatar-size: 40px;
+    flex: none;
+}
+
+.artist__text,
+.album__text,
+.two-lines {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.artist__name,
+.artist__instrument,
+.album__name,
+.album__label,
+.status__text,
+.tour-dates span,
+.song-title__text,
+.two-lines span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+// The subtitle 2 type style of the theme.
+.artist__name,
+.album__name,
+.song-title__text {
+    font-family: var(--ig-subtitle-2-font-family, var(--ig-font-family));
+    font-size: var(--ig-subtitle-2-font-size);
+    font-weight: var(--ig-subtitle-2-font-weight);
+    line-height: var(--ig-subtitle-2-line-height);
+    letter-spacing: var(--ig-subtitle-2-letter-spacing);
+    color: var(--ig-gray-900);
+}
+
+// The caption type style of the theme, a shade lighter than the text.
+.artist__instrument,
+.album__label,
+.two-lines__secondary,
+.tour-dates--none,
+.award--none {
+    font-family: var(--ig-caption-font-family, var(--ig-font-family));
+    font-size: var(--ig-caption-font-size);
+    font-weight: var(--ig-caption-font-weight);
+    line-height: var(--ig-caption-line-height);
+    letter-spacing: var(--ig-caption-letter-spacing);
+    color: var(--ig-gray-700);
+}
+
+// The default chips keep a surface fill, also on hover and focus, so that they stay visible on a
+// selected cell. The theme draws its outlined colour variants without a fill.
+.style-chip,
+.award-chip {
+    --ig-size: var(--ig-size-medium);
+    --ig-chip-outlined-background: var(--ig-surface-500);
+    --ig-chip-hover-outlined-background: var(--ig-surface-500);
+    --ig-chip-focus-outlined-background: var(--ig-surface-500);
+}
+
+// The winner's star: a dark amber on a light surface and a lighter one on a dark surface.
+.award-chip[data-award="Grammy winner"] igx-icon {
+    color: light-dark(var(--ig-warn-900), var(--ig-warn-300));
+}
+
+.format-chips {
+    display: flex;
+    gap: 8px;
+}
+
+.format-chip {
+    --ig-size: var(--ig-size-medium);
+}
+
+.status {
+    gap: 8px;
+}
+
+.status__dot {
+    --ig-badge-dot-size: 10px;
+    --ig-badge-elevation: var(--ig-elevation-0);
+}
+
+.tour-dates,
+.song-title,
+.likes {
+    gap: 8px;
+}
+
+.tour-dates igx-icon,
+.likes igx-icon {
+    color: var(--ig-gray-700);
+}
+
+.rating {
+    gap: 2px;
+}
+
+.rating__star {
+    color: var(--ig-warn-500);
+}
+
+.rating__star[data-star="star_border"] {
+    color: var(--ig-gray-600);
+}
+
+.rating__value {
+    margin-inline-start: 6px;
+    color: var(--ig-gray-700);
+}
+
+// A neutral bar: the popularity is a measure, not a state.
+.popularity {
+    --ig-linear-bar-fill-color-default: var(--ig-gray-700);
+
+    width: 100%;
+}
+
+// Centred across the whole cell, padding included: two stock icon buttons can be wider than the
+// cell's content box. Flat icon buttons are primary-coloured in some themes, which fades on hovered
+// and selected rows, so the icons take the colour of the text, and a favorite's heart the secondary
+// colour, a lighter shade of it on a dark surface.
+.actions {
+    --ig-size: var(--ig-size-medium);
+
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+    gap: 4px;
+}
+
+.actions button {
+    --action-color: var(--ig-gray-900);
+    --ig-flat-icon-button-foreground: var(--action-color);
+    --ig-flat-icon-button-hover-foreground: var(--action-color);
+    --ig-flat-icon-button-focus-foreground: var(--action-color);
+    --ig-flat-icon-button-focus-hover-foreground: var(--action-color);
+    --ig-flat-icon-button-active-foreground: var(--action-color);
+
+    flex: none;
+}
+
+.actions .actions__favorite[aria-pressed="true"] {
+    --action-color: light-dark(var(--ig-secondary-500), var(--ig-secondary-200));
+}
+
+// The Excel-style filter menu keeps the medium size, so that it fits in the sample's height.
+.jazz-grid ::ng-deep igx-grid-excel-style-filtering {
+    --ig-size: var(--ig-size-medium);
+}

@@ -104,8 +104,14 @@ import { HGridSummaryExportComponent } from './hgrid-summary-export/hgrid-summar
 import { HierarchicalGridBothSidePinningSampleComponent } from './hierarchical-grid-sample-both-sides-pinning/hierarchical-grid-both-sides-pinning.component';
 import { HGridCellMergeComponent } from './hierarchical-grid-cell-merge/hierarchical-grid-cell-merge.component';
 import { HGridCellMergeCustomComponent } from './hierarchical-grid-cell-merge-custom/hierarchical-grid-cell-merge-custom.component';
+import { HierarchicalGridOverviewComponent } from './hierarchical-grid-overview/hierarchical-grid-overview.component';
 
 export const HierarchicalGridRoutes: Routes = [
+    {
+        component: HierarchicalGridOverviewComponent,
+        data: hierarchicalGridRoutesData['hierarchical-grid-overview'],
+        path: 'hierarchical-grid-overview'
+    },
     {
         component: HGridFilteringSampleComponent,
         // tslint:disable-next-line:no-string-literal
