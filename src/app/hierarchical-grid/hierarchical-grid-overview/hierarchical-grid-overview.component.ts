@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { IgxAvatarComponent } from 'igniteui-angular/avatar';
-import { IgxBadgeComponent } from 'igniteui-angular/badge';
-import { IgxChipComponent } from 'igniteui-angular/chips';
+import { IgxBadgeComponent, IgxBadgeType } from 'igniteui-angular/badge';
+import { IgxChipComponent, IgxChipTypeVariant } from 'igniteui-angular/chips';
 import { IColumnPipeArgs, ISortingExpression, ISortingOptions, SortingDirection } from 'igniteui-angular/core';
 import { IgxIconButtonDirective } from 'igniteui-angular/directives';
 import {
@@ -59,6 +59,24 @@ export class HierarchicalGridOverviewComponent {
 
     /** The song shown as playing: Parade Rest, the first song of Second Line Sketches. */
     public playingSongId: number | null = 49;
+
+    /** The theme's colour variants of the style and award chips; Vocal Jazz and Nominated keep the default chip. */
+    public chipVariants: Record<string, IgxChipTypeVariant> = {
+        'Afro Jazz': 'warning',
+        'Cool Jazz': 'primary',
+        'Latin Jazz': 'danger',
+        'Jazz Fusion': 'success',
+        'Grammy winner': 'warning'
+    };
+
+    /** The theme's colour variants of the status and song type dots. */
+    public dotVariants: Record<string, IgxBadgeType> = {
+        'On Tour': 'success',
+        'In Studio': 'info',
+        'On Break': 'warning',
+        Vocal: 'success',
+        Instrumental: 'info'
+    };
 
     /** "Nov 5 – Dec 19, 2026"; the start takes its own year when the tour runs into the next one. */
     public formatTourDates(start: Date, end: Date): string {

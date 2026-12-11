@@ -46,7 +46,7 @@
     </igx-column>
     <igx-column field="Style" header="Style" width="148px" [sortable]="true">
         <ng-template igxCell let-style>
-            <igx-chip class="style-chip" [attr.data-style]="style" outlined [tabIndex]="-1">{{ style }}</igx-chip>
+            <igx-chip class="style-chip" [variant]="chipVariants[style]" outlined [tabIndex]="-1">{{ style }}</igx-chip>
         </ng-template>
     </igx-column>
     <igx-column field="Origin" header="Origin" minWidth="188px" [sortable]="true"></igx-column>
@@ -54,7 +54,7 @@
     <igx-column field="Status" header="Status" width="124px" [sortable]="true">
         <ng-template igxCell let-status>
             <div class="status">
-                <igx-badge class="status__dot" [attr.data-status]="status" dot aria-hidden="true"></igx-badge>
+                <igx-badge class="status__dot" [type]="dotVariants[status]" dot aria-hidden="true"></igx-badge>
                 <span class="status__text">{{ status }}</span>
             </div>
         </ng-template>
@@ -125,7 +125,7 @@
         <igx-column field="Award" header="Awards" width="190px" [sortable]="true">
             <ng-template igxCell let-award>
                 @if (award) {
-                    <igx-chip class="award-chip" [attr.data-award]="award" outlined [tabIndex]="-1">
+                    <igx-chip class="award-chip" [attr.data-award]="award" [variant]="chipVariants[award]" outlined [tabIndex]="-1">
                         <igx-icon igxPrefix aria-hidden="true">star</igx-icon>
                         {{ award }}
                     </igx-chip>
@@ -178,7 +178,7 @@
             <igx-column field="Type" header="Type" width="154px" [sortable]="true">
                 <ng-template igxCell let-type>
                     <div class="status">
-                        <igx-badge class="status__dot" [attr.data-type]="type" dot aria-hidden="true"></igx-badge>
+                        <igx-badge class="status__dot" [type]="dotVariants[type]" dot aria-hidden="true"></igx-badge>
                         <span class="status__text">{{ type }}</span>
                     </div>
                 </ng-template>

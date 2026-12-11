@@ -95,45 +95,19 @@
     color: var(--ig-gray-700);
 }
 
-// The style chips, the status dots and the award chips take one palette colour per value: a dark
-// shade on a light surface and a lighter shade of the same colour on a dark one, so that they keep
-// their contrast against the row. The chips keep a surface fill, also on hover and focus, so that
-// they stay visible on a hovered or selected row.
+// The default chips keep a surface fill, also on hover and focus, so that they stay visible on a
+// selected cell. The theme draws its outlined colour variants without a fill.
 .style-chip,
 .award-chip {
     --ig-size: var(--ig-size-medium);
     --ig-chip-outlined-background: var(--ig-surface-500);
     --ig-chip-hover-outlined-background: var(--ig-surface-500);
     --ig-chip-focus-outlined-background: var(--ig-surface-500);
-    --ig-chip-border-color: var(--chip-color);
-    --ig-chip-hover-border-color: var(--chip-color);
-    --ig-chip-focus-border-color: var(--chip-color);
 }
 
-.style-chip[data-style="Vocal Jazz"],
-.award-chip[data-award="Nominated"] {
-    --chip-color: var(--ig-gray-900);
-}
-
-.style-chip[data-style="Afro Jazz"],
-.award-chip[data-award="Grammy winner"] {
-    --chip-color: light-dark(var(--ig-warn-900), var(--ig-warn-300));
-}
-
-.style-chip[data-style="Cool Jazz"] {
-    --chip-color: light-dark(var(--ig-info-700), var(--ig-info-300));
-}
-
-.style-chip[data-style="Latin Jazz"] {
-    --chip-color: light-dark(var(--ig-error-900), var(--ig-error-300));
-}
-
-.style-chip[data-style="Jazz Fusion"] {
-    --chip-color: light-dark(var(--ig-success-800), var(--ig-success-300));
-}
-
-.award-chip igx-icon {
-    color: var(--chip-color);
+// The winner's star: a dark amber on a light surface and a lighter one on a dark surface.
+.award-chip[data-award="Grammy winner"] igx-icon {
+    color: light-dark(var(--ig-warn-900), var(--ig-warn-300));
 }
 
 .format-chips {
@@ -143,7 +117,6 @@
 
 .format-chip {
     --ig-size: var(--ig-size-medium);
-    --ig-chip-background: var(--ig-gray-300);
 }
 
 .status {
@@ -153,21 +126,6 @@
 .status__dot {
     --ig-badge-dot-size: 10px;
     --ig-badge-elevation: var(--ig-elevation-0);
-    --ig-badge-background-color: var(--status-color);
-}
-
-.status__dot[data-status="On Tour"],
-.status__dot[data-type="Vocal"] {
-    --status-color: light-dark(var(--ig-success-900), var(--ig-success-200));
-}
-
-.status__dot[data-status="In Studio"],
-.status__dot[data-type="Instrumental"] {
-    --status-color: light-dark(var(--ig-info-800), var(--ig-info-200));
-}
-
-.status__dot[data-status="On Break"] {
-    --status-color: light-dark(var(--ig-warn-500), var(--ig-warn-300));
 }
 
 .tour-dates,
@@ -186,7 +144,7 @@
 }
 
 .rating__star {
-    color: light-dark(var(--ig-warn-500), var(--ig-warn-300));
+    color: var(--ig-warn-500);
 }
 
 .rating__star[data-star="star_border"] {
@@ -201,14 +159,14 @@
 // A neutral bar: the popularity is a measure, not a state.
 .popularity {
     --ig-linear-bar-fill-color-default: var(--ig-gray-700);
-    --ig-linear-bar-track-color: var(--ig-gray-300);
 
     width: 100%;
 }
 
 // Centred across the whole cell, padding included: two stock icon buttons can be wider than the
 // cell's content box. Flat icon buttons are primary-coloured in some themes, which fades on hovered
-// and selected rows, so the icons take the colour of the text, and a favorite's heart the secondary colour.
+// and selected rows, so the icons take the colour of the text, and a favorite's heart the secondary
+// colour, a lighter shade of it on a dark surface.
 .actions {
     --ig-size: var(--ig-size-medium);
 
@@ -231,7 +189,7 @@
 }
 
 .actions .actions__favorite[aria-pressed="true"] {
-    --action-color: var(--ig-secondary-500);
+    --action-color: light-dark(var(--ig-secondary-500), var(--ig-secondary-200));
 }
 
 // The Excel-style filter menu keeps the medium size, so that it fits in the sample's height.
