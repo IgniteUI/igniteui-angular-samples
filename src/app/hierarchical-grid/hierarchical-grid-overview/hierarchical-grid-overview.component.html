@@ -2,7 +2,7 @@
     class="jazz-grid"
     [data]="data"
     primaryKey="ID"
-    [rowHeight]="54"
+    [rowHeight]="49"
     [allowFiltering]="true"
     filterMode="excelStyleFilter"
     [moving]="true"
@@ -104,7 +104,7 @@
         </ng-template>
     </igx-column>
 
-    <igx-row-island key="Albums" primaryKey="ID" [rowHeight]="54" [allowFiltering]="true" filterMode="excelStyleFilter"
+    <igx-row-island key="Albums" primaryKey="ID" [rowHeight]="49" [allowFiltering]="true" filterMode="excelStyleFilter"
         [moving]="true" [showExpandAll]="true" [sortingOptions]="singleSort">
         <igx-column field="Album" header="Album" minWidth="286px" [sortable]="true">
             <ng-template igxCell let-cell="cell">
@@ -163,7 +163,7 @@
             </ng-template>
         </igx-column>
 
-        <igx-row-island key="Songs" primaryKey="ID" [rowHeight]="48" [allowFiltering]="true" filterMode="excelStyleFilter"
+        <igx-row-island key="Songs" primaryKey="ID" [rowHeight]="49" [allowFiltering]="true" filterMode="excelStyleFilter"
             [moving]="true" [sortingOptions]="singleSort">
             <igx-column field="Number" header="No." dataType="number" width="80px" [sortable]="true" [filterable]="false" [formatter]="formatTrackNumber"></igx-column>
             <igx-column field="Title" header="Title" minWidth="210px" [sortable]="true">

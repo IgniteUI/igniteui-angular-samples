@@ -25,6 +25,16 @@
     --ig-icon-size: 20px;
 }
 
+// The clear button takes the colour of the input's suffix, as an icon there does. Flat icon buttons
+// are primary-coloured in some themes.
+.artist-search__clear {
+    --ig-flat-icon-button-foreground: currentColor;
+    --ig-flat-icon-button-hover-foreground: currentColor;
+    --ig-flat-icon-button-focus-foreground: currentColor;
+    --ig-flat-icon-button-focus-hover-foreground: currentColor;
+    --ig-flat-icon-button-active-foreground: currentColor;
+}
+
 .artist,
 .album,
 .status,
