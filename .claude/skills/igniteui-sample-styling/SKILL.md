@@ -6,8 +6,9 @@ description: "Rules for writing and reviewing the CSS of a sample that the Ignit
 # Ignite UI sample styling
 
 The docs theme picker switches every embedded sample between Material, Fluent, Bootstrap and
-Indigo, in light and dark. A color that a sample sets by hand either fights the theme or needs one
-more exception for one theme. These rules keep a sample's stylesheet out of the theme's way.
+Indigo, in light and dark. A color that a sample sets as a fixed value either fights the theme or
+needs one more exception for one theme. These rules keep a sample's colors inside the theme's
+palette, and its stylesheet out of the theme's way.
 
 In this repo the sample stylesheet is the component `.scss` next to the sample, for example
 `src/app/lists/combo/combo-validation/combo-validation.component.scss`. The theme is not compiled
@@ -23,12 +24,14 @@ application theme, these rules win for a sample.
 The rules are shared by the Angular, Web Components, React and Blazor samples repos, worded the
 same in each. Only the [platform section](#platform-angular) differs.
 
-### 1. A sample's CSS holds layout only
+### 1. A sample colors only what its design colors
 
-A sample's CSS holds layout only: display, grid and flex, gaps, padding and sizes. It sets no
-color, background or border color.
+A sample's CSS holds layout, and the colors that its design shows. The theme already colors every
+component, so a sample sets a color, background or border color only where the design shows one
+that the theme does not give. It does not choose a color of its own, and it does not repeat a color
+that the theme already applies.
 
-Wrong: the card title already gets its color from the theme.
+Wrong: the card title repeats the color the theme already gives it.
 
 ```scss
 h2 {
@@ -36,25 +39,13 @@ h2 {
     font-size: 1.25rem;
     color: var(--ig-gray-900);
 }
-
-.panel {
-    background: var(--ig-surface-500);
-    border: 1px solid var(--ig-gray-300);
-}
 ```
 
-Right:
+Right: the title keeps the theme's color, and the sample sets only its layout.
 
 ```scss
 h2 {
     margin: 0 0 1rem;
-}
-
-.panel {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    padding: 1rem;
 }
 ```
 
@@ -97,8 +88,9 @@ Right: the theme's typography class, and the sample label caption kept as it is.
 
 ### 3. No color rules for one theme
 
-A sample has no color rules for one theme. When a color looks wrong in one theme, the fix removes
-the custom color and lets the theme decide. It does not add a rule for that theme.
+A sample has no color rules for one theme. When a color looks wrong in one theme, the fix is a
+palette shade that works in every theme, or no color when the design does not ask for one. It does
+not add a rule for that theme.
 
 Wrong: a custom color, then an exception for the theme it looked wrong in.
 
@@ -114,11 +106,13 @@ Wrong: a custom color, then an exception for the theme it looked wrong in.
 }
 ```
 
-Right: both rules removed, so the icon button keeps the theme's own color.
+Right: the rule for one theme removed. The design draws the icon in a secondary gray, and one gray
+shade reads in every theme, because gray inverts in a dark theme. When the design shows no such
+color, the first rule goes too.
 
 ```scss
-.item-menu igx-icon {
-    font-size: 1.5rem;
+.item-menu {
+    color: var(--ig-gray-700);
 }
 ```
 
@@ -162,32 +156,62 @@ Right: from `combo-validation.component.scss`.
 }
 ```
 
-### 5. A state the component does not have may take a palette color
+### 5. Every color is a palette variable
 
-When a component has no built-in state that the sample shows, the sample may color that state from
-the theme palette, for example `var(--ig-success-500)`. An example is the success or warn state,
-which the Web Components input components do not have. The rule is the same in every theme and on
-all four platforms.
+A color that a sample sets is a variable of the theme palette, `var(--ig-<family>-<shade>)`, from
+the primary, secondary, gray, surface, info, success, warn or error family. Text and icons on top
+of a palette color take that shade's `-contrast` variable. A color is never a hex, `rgb()` or named
+value, and never one computed from the palette, such as with `color-mix()`. When the design shows a
+color that the palette does not have, use the nearest palette shade and report it.
 
-Wrong: a fixed color, or a different color per theme.
+Use the first of these that gives the design's color:
+
+1. The component's own option, such as `variant="success"` on a badge. It needs no CSS.
+2. The component's CSS variable, set to a palette variable, together with its hover and focus
+   variables.
+3. `color` or `background` on the sample's own elements and icons.
+
+Gray shades invert in a dark theme, so one gray shade reads in both modes. The other families keep
+the same shades in both, so a shade that reads on a light surface may not read on a dark one. In
+that case pair two shades of one family with `light-dark()`, the darker one first. The rule is the
+same in every theme and on all four platforms.
+
+Wrong: a fixed color, and a color computed from the palette.
 
 ```scss
-.status--success {
-    color: #2e7d32;
+.status-dot.available {
+    background: #2e7d32;
 }
 
-@container style(--ig-theme: bootstrap) {
-    .status--success {
-        color: var(--ig-success-700);
-    }
+.status-dot.overloaded {
+    background: color-mix(in srgb, var(--ig-error-500) 70%, white);
 }
 ```
 
-Right: one palette color, in every theme.
+Right: a `light-dark()` pair of one family for each dot, the darker shade first, so the dot reads
+on a light and on a dark surface.
 
 ```scss
-.status--success {
-    color: var(--ig-success-500);
+.status-dot.available {
+    background: light-dark(var(--ig-success-700), var(--ig-success-300));
+}
+
+.status-dot.overloaded {
+    background: light-dark(var(--ig-error-700), var(--ig-error-300));
+}
+```
+
+Right: the component's own option, with no CSS, and the `-contrast` variable for text on a
+palette color.
+
+```html
+<igx-badge type="success" value="8"></igx-badge>
+```
+
+```scss
+.tag {
+    background: var(--ig-primary-500);
+    color: var(--ig-primary-500-contrast);
 }
 ```
 
@@ -242,6 +266,9 @@ Right: the component's own CSS variable, from `checkbox-overview.component.scss`
 `src/index.html` puts the `ig-typography` class on `<body>`, so the typography classes of rule 2
 work anywhere in a sample without another wrapper.
 
+`light-dark()` follows `color-scheme`, which the theme files do not set. `ThemeService` sets it on
+`<html>` together with the theme, so a `light-dark()` pair follows the mode the docs picker selects.
+
 ## Theming MCP server
 
 Use the Ignite UI theming MCP server from the `igniteui-theming` package. It serves Angular, Web
@@ -252,7 +279,9 @@ If its tools are not available, ask the user to enable the server and reload the
 - Look up the CSS variables of a component with `get_component_design_tokens` instead of guessing
   their names.
 - Look up a palette color with `get_color`, for example `{ color: "success", variant: "500" }`,
-  instead of writing its name by hand.
+  instead of writing its name by hand. Call it without `opacity`: with it, the tool returns a
+  computed color, such as `hsl(from var(--ig-success-500) h s l / 0.5)`, which rule 5 does not
+  allow.
 - Follow the color guidance the server serves. Read these resources with `read_resource`:
   `theming://guidance/colors/rules`, `theming://guidance/colors/usage`,
   `theming://guidance/colors/states` and `theming://guidance/colors/themes`.
@@ -288,9 +317,13 @@ Compare the sample under every theme before you finish, and when you review a sa
    - all text is readable, and no element keeps a light-theme color in dark or the other way
      round;
    - nothing is clipped or overflows the 810px frame;
-   - a theme rule, if any, changes layout only and uses `@container sample` (rule 4).
+   - a theme rule, if any, changes layout only and uses `@container sample` (rule 4);
+   - in dark, each `light-dark()` pair shows its lighter shade.
 6. Search the stylesheet for `color`, `background`, `border` and `@container`, and check each hit
-   against rules 1 to 5.
+   against rules 1 to 5. Every color value is a palette variable, or a `light-dark()` pair of two
+   shades of one family. Replace a literal or computed color with the nearest palette shade, and
+   report it. Do not remove a palette color just because it is a color: remove it only when the
+   design does not show it or the theme already gives it.
 
 ## Related skills
 
