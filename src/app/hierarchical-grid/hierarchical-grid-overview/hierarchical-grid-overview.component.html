@@ -38,8 +38,8 @@
                     <igx-avatar class="artist__avatar" shape="circle" [initials]="initials(cell.value)" aria-hidden="true"></igx-avatar>
                 }
                 <div class="artist__text">
-                    <span class="artist__name">{{ cell.value }}</span>
-                    <span class="artist__instrument">{{ cell.row.data.Instrument }}</span>
+                    <span class="artist__name ig-typography__subtitle-2">{{ cell.value }}</span>
+                    <span class="artist__instrument ig-typography__caption">{{ cell.row.data.Instrument }}</span>
                 </div>
             </div>
         </ng-template>
@@ -67,7 +67,7 @@
                     <span>{{ formatTourDates(cell.row.data.TourStart, cell.row.data.TourEnd) }}</span>
                 </div>
             } @else {
-                <span class="tour-dates tour-dates--none">No dates announced</span>
+                <span class="tour-dates tour-dates--none ig-typography__caption">No dates announced</span>
             }
         </ng-template>
     </igx-column>
@@ -76,7 +76,7 @@
         <ng-template igxCell let-cell="cell">
             <div class="two-lines">
                 <span class="two-lines__primary">{{ formatCount(cell.row.data.GrammyWins, 'win') }}</span>
-                <span class="two-lines__secondary">{{ formatCount(cell.row.data.GrammyNominations, 'nomination') }}</span>
+                <span class="two-lines__secondary ig-typography__caption">{{ formatCount(cell.row.data.GrammyNominations, 'nomination') }}</span>
             </div>
         </ng-template>
     </igx-column>
@@ -84,7 +84,7 @@
         <ng-template igxCell let-cell="cell">
             <div class="two-lines">
                 <span class="two-lines__primary">{{ formatListeners(cell.row.data.MonthlyListeners) }}</span>
-                <span class="two-lines__secondary">{{ formatListenersChange(cell.row.data.ListenersChange) }}</span>
+                <span class="two-lines__secondary ig-typography__caption">{{ formatListenersChange(cell.row.data.ListenersChange) }}</span>
             </div>
         </ng-template>
     </igx-column>
@@ -115,8 +115,8 @@
                         <igx-avatar class="album__cover" shape="rounded" icon="album" aria-hidden="true"></igx-avatar>
                     }
                     <div class="album__text">
-                        <span class="album__name">{{ cell.value }}</span>
-                        <span class="album__label">{{ cell.row.data.Label }}</span>
+                        <span class="album__name ig-typography__subtitle-2">{{ cell.value }}</span>
+                        <span class="album__label ig-typography__caption">{{ cell.row.data.Label }}</span>
                     </div>
                 </div>
             </ng-template>
@@ -130,7 +130,7 @@
                         {{ award }}
                     </igx-chip>
                 } @else {
-                    <span class="award--none">No awards</span>
+                    <span class="award--none ig-typography__caption">No awards</span>
                 }
             </ng-template>
         </igx-column>
@@ -170,7 +170,7 @@
                 <ng-template igxCell let-title>
                     <div class="song-title">
                         <igx-icon aria-hidden="true">music_note</igx-icon>
-                        <span class="song-title__text">{{ title }}</span>
+                        <span class="song-title__text ig-typography__subtitle-2">{{ title }}</span>
                     </div>
                 </ng-template>
             </igx-column>
@@ -228,9 +228,7 @@
 
 <ng-template #ratingTemplate let-rating>
     <div class="rating" role="img" [attr.aria-label]="'Rated ' + formatRating(rating) + ' out of 5'">
-        @for (star of ratingStars(rating); track $index) {
-            <igx-icon class="rating__star" [attr.data-star]="star">{{ star }}</igx-icon>
-        }
+        <igc-rating class="rating__stars" [value]="rating" readonly inert></igc-rating>
         <span class="rating__value" aria-hidden="true">{{ formatRating(rating) }}</span>
     </div>
 </ng-template>

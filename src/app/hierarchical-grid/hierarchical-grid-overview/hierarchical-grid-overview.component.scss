@@ -79,34 +79,25 @@
     text-overflow: ellipsis;
 }
 
-// The subtitle 2 type style of the theme.
+// The design draws the names a shade darker than the other cell text.
 .artist__name,
 .album__name,
 .song-title__text {
-    font-family: var(--ig-subtitle-2-font-family, var(--ig-font-family));
-    font-size: var(--ig-subtitle-2-font-size);
-    font-weight: var(--ig-subtitle-2-font-weight);
-    line-height: var(--ig-subtitle-2-line-height);
-    letter-spacing: var(--ig-subtitle-2-letter-spacing);
     color: var(--ig-gray-900);
 }
 
-// The caption type style of the theme, a shade lighter than the text.
+// The design draws the secondary lines a shade lighter than the other cell text.
 .artist__instrument,
 .album__label,
 .two-lines__secondary,
 .tour-dates--none,
 .award--none {
-    font-family: var(--ig-caption-font-family, var(--ig-font-family));
-    font-size: var(--ig-caption-font-size);
-    font-weight: var(--ig-caption-font-weight);
-    line-height: var(--ig-caption-line-height);
-    letter-spacing: var(--ig-caption-letter-spacing);
     color: var(--ig-gray-700);
 }
 
-// The default chips keep a surface fill, also on hover and focus, so that they stay visible on a
-// selected cell. The theme draws its outlined colour variants without a fill.
+// The design fills the outlined chips with the surface colour, also on hover and focus, so that they
+// stay visible on a selected cell. The theme draws its outlined colour variants without a fill, so
+// only the default chips take it.
 .style-chip,
 .award-chip {
     --ig-size: var(--ig-size-medium);
@@ -115,7 +106,8 @@
     --ig-chip-focus-outlined-background: var(--ig-surface-500);
 }
 
-// The winner's star: a dark amber on a light surface and a lighter one on a dark surface.
+// The design draws the winner's star in amber: a dark shade on a light surface and a lighter one on a
+// dark surface.
 .award-chip[data-award="Grammy winner"] igx-icon {
     color: light-dark(var(--ig-warn-900), var(--ig-warn-300));
 }
@@ -149,16 +141,9 @@
     color: var(--ig-gray-700);
 }
 
-.rating {
-    gap: 2px;
-}
-
-.rating__star {
-    color: var(--ig-warn-500);
-}
-
-.rating__star[data-star="star_border"] {
-    color: var(--ig-gray-600);
+// The small rating has the design's 18px stars.
+.rating__stars {
+    --ig-size: var(--ig-size-small);
 }
 
 .rating__value {
@@ -166,7 +151,7 @@
     color: var(--ig-gray-700);
 }
 
-// A neutral bar: the popularity is a measure, not a state.
+// The design draws the bar in gray-700: the popularity is a measure, not a state.
 .popularity {
     --ig-linear-bar-fill-color-default: var(--ig-gray-700);
 
@@ -174,9 +159,9 @@
 }
 
 // Centred across the whole cell, padding included: two stock icon buttons can be wider than the
-// cell's content box. Flat icon buttons are primary-coloured in some themes, which fades on hovered
-// and selected rows, so the icons take the colour of the text, and a favorite's heart the secondary
-// colour, a lighter shade of it on a dark surface.
+// cell's content box. The design draws the icons in the text colour, where some themes make flat
+// icon buttons primary, which fades on hovered and selected rows. A favorite's heart takes the
+// secondary colour, a lighter shade of it on a dark surface.
 .actions {
     --ig-size: var(--ig-size-medium);
 

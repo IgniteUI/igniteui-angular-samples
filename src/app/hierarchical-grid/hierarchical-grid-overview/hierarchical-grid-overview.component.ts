@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { IgxAvatarComponent } from 'igniteui-angular/avatar';
 import { IgxBadgeComponent, IgxBadgeType } from 'igniteui-angular/badge';
 import { IgxChipComponent, IgxChipTypeVariant } from 'igniteui-angular/chips';
@@ -17,7 +17,10 @@ import { IgxIconComponent } from 'igniteui-angular/icon';
 import { IgxInputDirective, IgxInputGroupComponent, IgxPrefixDirective, IgxSuffixDirective } from 'igniteui-angular/input-group';
 import { IgxPaginatorComponent } from 'igniteui-angular/paginator';
 import { IgxLinearProgressBarComponent } from 'igniteui-angular/progressbar';
+import { defineComponents, IgcRatingComponent } from 'igniteui-webcomponents';
 import { JAZZ_ARTISTS, JazzAlbum, JazzArtist } from '../../data/jazz-catalogue';
+
+defineComponents(IgcRatingComponent);
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -44,7 +47,8 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
         IgxIconComponent,
         IgxIconButtonDirective,
         IgxLinearProgressBarComponent
-    ]
+    ],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class HierarchicalGridOverviewComponent {
     public data: JazzArtist[] = JAZZ_ARTISTS;
@@ -115,11 +119,6 @@ export class HierarchicalGridOverviewComponent {
         `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 
     public formatPercent = (popularity: number): string => `${popularity}%`;
-
-    /** The five star icons of a rating in halves. */
-    public ratingStars(rating: number): string[] {
-        return [1, 2, 3, 4, 5].map((star) => (rating >= star ? 'star' : rating >= star - 0.5 ? 'star_half' : 'star_border'));
-    }
 
     /** "WK" for "Wanjiru Kamau". */
     public initials(name: string): string {

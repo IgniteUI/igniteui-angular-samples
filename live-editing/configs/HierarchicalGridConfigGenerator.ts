@@ -35,6 +35,7 @@ export class HierarchicalGridConfigGenerator implements IConfigGenerator {
         configs.push(new Config({
             component: 'HierarchicalGridOverviewComponent',
             additionalFiles: ['/src/app/data/jazz-catalogue.ts'],
+            additionalDependencies: ['igniteui-webcomponents'],
             appConfig: BaseAppConfig
         }));
 
