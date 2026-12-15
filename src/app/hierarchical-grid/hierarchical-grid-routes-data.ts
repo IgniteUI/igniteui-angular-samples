@@ -1,6 +1,7 @@
 /* eslint-disable max-len */
 
 export const hierarchicalGridRoutesData = {
+    'hierarchical-grid-overview': { displayName: 'Hierarchical Grid Overview', parentName: 'Hierarchical Grid' },
     'hierarchical-grid-cell-merge': { displayName: 'Hierarchical Grid Cell Merging', parentName: 'Hierarchical Grid' },
     'hierarchical-grid-cell-merge-custom': { displayName: 'Hierarchical Grid Cell Merging Custom', parentName: 'Hierarchical Grid' },
     'hierarchical-grid-editing': { displayName: 'Hierarchical Grid Editing', parentName: 'Hierarchical Grid' },
