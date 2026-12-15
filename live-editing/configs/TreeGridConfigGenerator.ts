@@ -41,6 +41,7 @@ export class TreeGridConfigGenerator implements IConfigGenerator {
         configs.push(new Config({
             component: 'TreeGridOverviewComponent',
             additionalFiles: ['/src/app/data/team-workload.ts', '/src/app/data/team-workload-icons.ts'],
+            additionalDependencies: ['igniteui-webcomponents'],
             appConfig: BaseAppConfig
         }));
 

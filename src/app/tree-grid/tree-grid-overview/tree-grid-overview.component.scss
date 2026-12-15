@@ -35,10 +35,9 @@
     flex: none;
 }
 
-// Departments and teams show their icon on a grey square.
+// The design draws the department and team icons on gray-300, a shade lighter than the theme's avatar.
 .name__avatar--group {
     --ig-avatar-background: var(--ig-gray-300);
-    --ig-avatar-color: var(--ig-gray-800);
 }
 
 .workload-grid .name__icon {
@@ -60,30 +59,16 @@
     text-overflow: ellipsis;
 }
 
-// The subtitle 2 type style of the theme.
+// The design draws the names a shade darker than the other cell text.
 .name__primary {
-    font-family: var(--ig-subtitle-2-font-family, var(--ig-font-family));
-    font-size: var(--ig-subtitle-2-font-size);
-    font-weight: var(--ig-subtitle-2-font-weight);
-    line-height: var(--ig-subtitle-2-line-height);
-    letter-spacing: var(--ig-subtitle-2-letter-spacing);
     color: var(--ig-gray-900);
 }
 
-// The caption type style of the theme, a shade lighter than the text.
+// The design draws the secondary lines a shade lighter than the other cell text.
 .name__secondary {
-    font-family: var(--ig-caption-font-family, var(--ig-font-family));
-    font-size: var(--ig-caption-font-size);
-    font-weight: var(--ig-caption-font-weight);
-    line-height: var(--ig-caption-line-height);
-    letter-spacing: var(--ig-caption-letter-spacing);
     color: var(--ig-gray-700);
 }
 
-// Available and Overloaded mix a shade of their palette colour with --ig-gray-900, which is near black in
-// a light theme and near white in a dark one. Their dot is a little darker on a light row and lighter on
-// a dark one, so that it keeps its contrast against the row. At capacity keeps the warn colour, which
-// stands out on a dark row as it is.
 .status {
     gap: 8px;
 }
@@ -91,19 +76,6 @@
 .status__dot {
     --ig-badge-dot-size: 8px;
     --ig-badge-elevation: var(--ig-elevation-0);
-    --ig-badge-background-color: var(--status-color);
-}
-
-.status__dot[data-status="Available"] {
-    --status-color: color-mix(in srgb, var(--ig-success-700) 75%, var(--ig-gray-900));
-}
-
-.status__dot[data-status="At capacity"] {
-    --status-color: var(--ig-warn-500);
-}
-
-.status__dot[data-status="Overloaded"] {
-    --status-color: color-mix(in srgb, var(--ig-error-600) 70%, var(--ig-gray-900));
 }
 
 .projects {
@@ -120,22 +92,14 @@
     white-space: nowrap;
 }
 
-// Outlined chips in the colour of the text.
-.project-chip {
-    --ig-chip-border-color: var(--ig-gray-900);
-    --ig-chip-hover-border-color: var(--ig-gray-900);
-    --ig-chip-focus-border-color: var(--ig-gray-900);
-}
-
 .workload {
     flex: 1;
     gap: 10px;
 }
 
-// A neutral bar: the workload is a measure, and the Status column tells how it stands.
+// The design draws the bar in gray-700: the workload is a measure, and the Status column tells how it stands.
 .workload__bar {
     --ig-linear-bar-fill-color-default: var(--ig-gray-700);
-    --ig-linear-bar-track-color: var(--ig-gray-300);
 
     flex: 1;
     min-width: 0;
@@ -162,31 +126,11 @@
 // Fills the cell, so that the stars start at its left edge, although the number column aligns to the end.
 .rating {
     flex: 1;
-    gap: 2px;
 }
 
-// Each star is an outline under a full star, which shows whole, as its first half or not at all.
-.rating__star {
-    position: relative;
-    display: flex;
-}
-
-.rating__outline {
-    color: var(--ig-gray-600);
-}
-
-.rating__fill {
-    position: absolute;
-    inset: 0;
-    color: var(--ig-warn-500);
-}
-
-.rating__star[data-star="half"] .rating__fill {
-    clip-path: inset(0 50% 0 0);
-}
-
-.rating__star[data-star="empty"] .rating__fill {
-    visibility: hidden;
+// The small rating has the design's 18px stars.
+.rating__stars {
+    --ig-size: var(--ig-size-small);
 }
 
 .rating__value {
@@ -203,8 +147,8 @@
 }
 
 // Centred across the whole cell, padding included: two stock icon buttons can be wider than the
-// cell's content box. Flat icon buttons are primary-coloured in some themes, which fades on hovered
-// and selected rows, so the icons take the colour of the text.
+// cell's content box. The design draws the icons in the text colour, where some themes make flat
+// icon buttons primary, which fades on hovered and selected rows.
 .actions {
     display: flex;
     flex: 1;

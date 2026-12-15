@@ -1,7 +1,7 @@
-import { Component, DestroyRef, ViewChild, inject } from '@angular/core';
+import { Component, CUSTOM_ELEMENTS_SCHEMA, DestroyRef, ViewChild, inject } from '@angular/core';
 import { first } from 'rxjs';
 import { IgxAvatarComponent } from 'igniteui-angular/avatar';
-import { IgxBadgeComponent } from 'igniteui-angular/badge';
+import { IgxBadgeComponent, IgxBadgeType } from 'igniteui-angular/badge';
 import { IgxChipComponent } from 'igniteui-angular/chips';
 import { ISortingExpression, ISortingOptions, SortingDirection } from 'igniteui-angular/core';
 import { IgxIconButtonDirective } from 'igniteui-angular/directives';
@@ -22,10 +22,11 @@ import { IgxTreeGridComponent } from 'igniteui-angular/grids/tree-grid';
 import { IgxIconComponent, IgxIconService } from 'igniteui-angular/icon';
 import { IgxPaginatorComponent } from 'igniteui-angular/paginator';
 import { IgxLinearProgressBarComponent } from 'igniteui-angular/progressbar';
+import { defineComponents, IgcRatingComponent } from 'igniteui-webcomponents';
 import { TEAM_WORKLOAD, WorkloadItem } from '../../data/team-workload';
 import { WORKLOAD_ICONS } from '../../data/team-workload-icons';
 
-type RatingStar = 'full' | 'half' | 'empty';
+defineComponents(IgcRatingComponent);
 
 /** "1 team", "3 teams". */
 function formatCount(count: number, noun: string): string {
@@ -84,7 +85,8 @@ function updateTotals(items: WorkloadItem[]): WorkloadItem[] {
         IgxIconComponent,
         IgxIconButtonDirective,
         IgxLinearProgressBarComponent
-    ]
+    ],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class TreeGridOverviewComponent {
     @ViewChild(IgxTreeGridComponent, { static: true })
@@ -106,6 +108,13 @@ export class TreeGridOverviewComponent {
     public singleSort: ISortingOptions = { mode: 'single' };
     public sorting: ISortingExpression[] = [{ fieldName: 'Workload', dir: SortingDirection.Desc, ignoreCase: true }];
 
+    /** The theme's colour variants of the status dots. */
+    public dotVariants: Record<string, IgxBadgeType> = {
+        Available: 'success',
+        'At capacity': 'warning',
+        Overloaded: 'error'
+    };
+
     private destroyRef = inject(DestroyRef);
 
     constructor() {
@@ -124,11 +133,8 @@ export class TreeGridOverviewComponent {
 
     public formatWeeklyHours = (hours: number[]): string => hours.join(', ');
 
-    /** The five stars of a rating rounded to a half. */
-    public ratingStars(rating: number): RatingStar[] {
-        const halves = Math.round(rating * 2) / 2;
-        return [1, 2, 3, 4, 5].map((star) => (halves >= star ? 'full' : halves >= star - 0.5 ? 'half' : 'empty'));
-    }
+    /** A rating rounded to a half star, as the design draws it. */
+    public roundToHalf = (rating: number): number => Math.round(rating * 2) / 2;
 
     /** A bar's height in percent of the chart, which shows 0 to 150 % of the row's capacity. */
     public barHeight(hours: number, capacity: number): number {

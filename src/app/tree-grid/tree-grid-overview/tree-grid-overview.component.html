@@ -37,8 +37,8 @@
                     </igx-avatar>
                 }
                 <div class="name__text">
-                    <span class="name__primary">{{ cell.value }}</span>
-                    <span class="name__secondary">{{ cell.row.data.Role ?? cell.row.data.Details }}</span>
+                    <span class="name__primary ig-typography__subtitle-2">{{ cell.value }}</span>
+                    <span class="name__secondary ig-typography__caption">{{ cell.row.data.Role ?? cell.row.data.Details }}</span>
                 </div>
             </div>
         </ng-template>
@@ -46,7 +46,7 @@
     <igx-column field="Status" header="Status" width="139px" [sortable]="true" [editable]="false">
         <ng-template igxCell let-status>
             <div class="status">
-                <igx-badge class="status__dot" [attr.data-status]="status" dot outlined aria-hidden="true"></igx-badge>
+                <igx-badge class="status__dot" [type]="dotVariants[status]" dot outlined aria-hidden="true"></igx-badge>
                 <span class="status__text">{{ status }}</span>
             </div>
         </ng-template>
@@ -85,12 +85,7 @@
     <igx-column field="Performance" header="Performance" dataType="number" headerClasses="text-header" width="164px" [sortable]="true" [editable]="false" [formatter]="formatRating">
         <ng-template igxCell let-rating>
             <div class="rating" role="img" [attr.aria-label]="'Rated ' + formatRating(rating) + ' out of 5'">
-                @for (star of ratingStars(rating); track $index) {
-                    <span class="rating__star" [attr.data-star]="star">
-                        <igx-icon class="rating__outline" family="team-workload" name="star_border"></igx-icon>
-                        <igx-icon class="rating__fill" family="team-workload" name="star"></igx-icon>
-                    </span>
-                }
+                <igc-rating class="rating__stars" [value]="roundToHalf(rating)" readonly inert></igc-rating>
                 <span class="rating__value" aria-hidden="true">{{ formatRating(rating) }}</span>
             </div>
         </ng-template>
