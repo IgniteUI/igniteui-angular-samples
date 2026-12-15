@@ -1,6 +1,7 @@
 // tslint:disable:object-literal-sort-keys
 
 export const treeGridRoutesData = {
+    'tree-grid-overview': { displayName: 'Tree Grid Overview', parentName: 'TreeGrid' },
     'treegrid-cell-merge': { displayName: 'TreeGrid Cell Merge', parentName: 'TreeGrid' },
     'treegrid-cell-merge-custom': { displayName: 'TreeGrid Cell Merge Custom', parentName: 'TreeGrid' },
     'tree-grid-row-drag': { displayName: 'Tree Grid Row Drag', parentName: 'TreeGrid' },

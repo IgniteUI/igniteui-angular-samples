@@ -103,8 +103,14 @@ import { TreeGridSummaryExportComponent } from './tree-grid-summary-export/tree-
 import { TreeGridBothSidesPinningSampleComponent } from './tree-grid-sample-both-pinning/tree-grid-both-sides-pinning.component';
 import { TreeGridCellMergeComponent } from './tree-grid-cell-merge-sample/tree-grid-cell-merge-sample.component';
 import { TreeGridCellMergeCustomComponent } from './tree-grid-cell-merge-custom-sample/tree-grid-cell-merge-custom-sample.component';
+import { TreeGridOverviewComponent } from './tree-grid-overview/tree-grid-overview.component';
 
 export const TreeGridRoutes: Routes = [
+    {
+        component: TreeGridOverviewComponent,
+        data: treeGridRoutesData['tree-grid-overview'],
+        path: 'tree-grid-overview'
+    },
     {
         component: TreeGridRowEditSampleComponent,
         data: treeGridRoutesData['treegrid-row-edit'],
