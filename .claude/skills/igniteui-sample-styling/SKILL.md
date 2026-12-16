@@ -116,10 +116,12 @@ color, the first rule goes too.
     --ig-flat-icon-button-hover-foreground: var(--ig-gray-700);
     --ig-flat-icon-button-focus-foreground: var(--ig-gray-700);
     --ig-flat-icon-button-focus-hover-foreground: var(--ig-gray-700);
+    --ig-flat-icon-button-active-foreground: var(--ig-gray-700);
 }
 ```
 
-The color goes through the icon button's own variables, with its hover and focus states (rule 5).
+The color goes through the icon button's own variables, with its hover, focus and active states
+(rule 5).
 
 ### 4. Layout may change by theme only when the theme changes what the sample can show
 
@@ -172,8 +174,8 @@ color that the palette does not have, use the nearest palette shade and report i
 Use the first of these that gives the design's color:
 
 1. The component's own option, such as `variant="success"` on a badge. It needs no CSS.
-2. The component's CSS variable, set to a palette variable, together with its hover and focus
-   variables.
+2. The component's CSS variable, set to a palette variable, together with its hover, focus and
+   active variables.
 3. `color` or `background` on the sample's own elements and icons.
 
 Gray shades invert in a dark theme, so one gray shade reads in both modes. The other families keep
@@ -248,8 +250,8 @@ Right: the size set through `--ig-size`, and the theme left to the picker.
 ## Platform: Angular
 
 Style igx components through their CSS variables. Look a variable up with
-`get_component_design_tokens` rather than guessing it, and set only the layout ones, such as sizes,
-spacing and radius.
+`get_component_design_tokens` rather than guessing it. Set the layout ones, such as sizes, spacing
+and radius, and a color one only as rule 5 says.
 
 Wrong: overriding the component's internal class from outside.
 
