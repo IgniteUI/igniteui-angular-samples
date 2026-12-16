@@ -96,12 +96,12 @@ Wrong: a custom color, then an exception for the theme it looked wrong in.
 
 ```scss
 .item-menu {
-    color: var(--ig-gray-700);
+    --ig-flat-icon-button-foreground: var(--ig-gray-700);
 }
 
 @container style(--ig-theme: indigo) {
     .item-menu {
-        color: var(--ig-gray-500);
+        --ig-flat-icon-button-foreground: var(--ig-gray-500);
     }
 }
 ```
@@ -112,9 +112,14 @@ color, the first rule goes too.
 
 ```scss
 .item-menu {
-    color: var(--ig-gray-700);
+    --ig-flat-icon-button-foreground: var(--ig-gray-700);
+    --ig-flat-icon-button-hover-foreground: var(--ig-gray-700);
+    --ig-flat-icon-button-focus-foreground: var(--ig-gray-700);
+    --ig-flat-icon-button-focus-hover-foreground: var(--ig-gray-700);
 }
 ```
+
+The color goes through the icon button's own variables, with its hover and focus states (rule 5).
 
 ### 4. Layout may change by theme only when the theme changes what the sample can show
 
