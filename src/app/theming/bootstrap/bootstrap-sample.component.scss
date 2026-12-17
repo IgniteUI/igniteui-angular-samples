@@ -1,3 +1,4 @@
+@use "sass:meta";
 @use "../../../variables" as *;
 
 $light-primary: color($light-bootstrap-palette, "primary");
@@ -170,10 +171,13 @@ $dark-secondary: color($custom-dark-palette, "secondary");
     }
 }
 
-::ng-deep{
-    /* Importing Bootstrap .scss file. */
-    @import "bootstrap/scss/bootstrap";
+@layer ig.reset {
+    ::ng-deep {
+        @include meta.load-css("bootstrap/scss/bootstrap");
+    }
+}
 
+::ng-deep {
     .collapse {
         visibility: visible;
     }
