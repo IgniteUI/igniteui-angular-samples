@@ -14,7 +14,9 @@ interface LogEntry {
     id: number;
     title: string;
     status: RequestStatus;
-    /** The short result on the right: "200 · 6 items", "pending…" or "event". */
+    /** The HTTP status code of a finished request, shown in a badge. */
+    code?: number;
+    /** The short result on the right, after the code badge: "· 6 items", "pending…" or "event". */
     result: string;
     /** The request URL, or what the event changed. */
     detail: string;
@@ -93,7 +95,7 @@ export class ComboRemoteComponent implements OnInit, OnDestroy {
     private additionalScroll = 0;
 
     public ngOnInit() {
-        this.load('init · getData()', { startIndex: 0, chunkSize: VISIBLE_ITEMS }, '', { withCount: true });
+        this.load('init · getData()', { startIndex: 0, chunkSize: VISIBLE_ITEMS }, '');
     }
 
     public ngOnDestroy() {
@@ -133,7 +135,7 @@ export class ComboRemoteComponent implements OnInit, OnDestroy {
         this.searchTimer = setTimeout(() => {
             this.searchText = text;
             this.load(`searchInputUpdate · getData(${text ? `"${text}"` : ''})`,
-                { startIndex: 0, chunkSize: VISIBLE_ITEMS }, text, { withCount: true, search: true });
+                { startIndex: 0, chunkSize: VISIBLE_ITEMS }, text, { search: true });
         }, SEARCH_DEBOUNCE_MS);
     }
 
@@ -178,10 +180,10 @@ export class ComboRemoteComponent implements OnInit, OnDestroy {
 
     public onClosed() {
         // Load the chunk around the last selection, so that the next opening starts there.
-        this.load('closed · getData()', { startIndex: this.itemID - 1, chunkSize: VISIBLE_ITEMS }, '', { withCount: true });
+        this.load('closed · getData()', { startIndex: this.itemID - 1, chunkSize: VISIBLE_ITEMS }, '');
     }
 
-    private load(title: string, state: IForOfState, searchText: string, options: { withCount?: boolean; search?: boolean } = {}) {
+    private load(title: string, state: IForOfState, searchText: string, options: { search?: boolean } = {}) {
         // A newer request makes the one in flight stale.
         if (this.request && this.requestEntry?.status === 'pending') {
             this.request.unsubscribe();
@@ -204,7 +206,8 @@ export class ComboRemoteComponent implements OnInit, OnDestroy {
             }
 
             entry.status = 'done';
-            entry.result = `200 · ${items} items${options.withCount ? ` · count ${count}` : ''}`;
+            entry.code = 200;
+            entry.result = `· ${items} items`;
             this.loadedRange = { from: items ? state.startIndex + 1 : 0, to: state.startIndex + items };
             this.loadingRange = null;
             this.updateState({
@@ -215,8 +218,10 @@ export class ComboRemoteComponent implements OnInit, OnDestroy {
             });
             this.cdr.markForCheck();
         }, (error) => {
+            // A request that got no response, such as a network error, has no status code to show.
             entry.status = 'error';
-            entry.result = error?.status ? `${error.status} · failed` : 'failed';
+            entry.code = error?.status || undefined;
+            entry.result = entry.code ? '' : 'failed';
             this.loadingRange = null;
             this.cdr.markForCheck();
         });
